@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to hide your home in a GPX file, PDF or video | RoveLog</title>
+  <meta name="description" content="A shared route can show where you live. How to leave your home out of a map video, a GPX file and a PDF, and what each one still shows." />
+  <link rel="canonical" href="https://rovelog.in/hide-home-location-gpx-pdf.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="RoveLog" />
+  <meta property="og:title" content="How to hide your home in a GPX file, PDF or video" />
+  <meta property="og:description" content="What a video, a GPX file and a PDF can give away, and how to leave it out." />
+  <meta property="og:url" content="https://rovelog.in/hide-home-location-gpx-pdf.html" />
+  <meta property="og:image" content="https://rovelog.in/og-map.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1729'/%3E%3Cg transform='translate(-43 -28) scale(.42)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304' stroke='%23fff' stroke-width='18'/%3E%3Cg fill='%230d1729' stroke='%2338bdf8' stroke-width='14'%3E%3Ccircle cx='198' cy='304' r='15'/%3E%3Ccircle cx='310' cy='304' r='15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'" />
+  <style>
+    :root { color-scheme: dark; --bg: #070d18; --card: #0d1729; --edge: rgba(56, 189, 248, 0.2); --text: #fff; --soft: #b6cbe6; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 "Google Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 26px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 13px; color: var(--text); font-size: 24px; line-height: 1.2; font-weight: 700; text-decoration: none; }
+    .brand svg { flex: none; width: 0.553em; height: 0.712em; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.6)); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    h1, h2, h3 { color: var(--text); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    h1 { margin: 34px 0 14px; font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.02em; }
+    h2 { margin: 44px 0 10px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    a { color: var(--accent); }
+    strong { color: var(--text); font-weight: 600; }
+    ol, ul { padding-left: 22px; } li { margin: 7px 0; }
+    .card { margin: 16px 0; padding: 20px 22px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; }
+    .btn { display: inline-block; margin: 10px 0; padding: 14px 28px; border-radius: 14px; background: linear-gradient(135deg, #38c0fb, #1b9ee1); color: #06152a; font-weight: 600; text-decoration: none; }
+    figure { margin: 26px 0; text-align: center; }
+    figure img { width: 270px; max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--edge); }
+    figcaption { margin-top: 8px; font-size: 14px; }
+    footer { margin-top: 50px; padding-block: 22px 40px; border-top: 1px solid var(--edge); font-size: 14px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .guides { margin-top: 50px; } .guides ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .guides li { margin: 0; } .guides a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); text-decoration: none; }
+    figure.wide img { width: 560px; }
+    table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); } th { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./"><svg viewBox="31 24 66 85" aria-hidden="true"><g transform="translate(-43 -28) scale(0.42)"><path stroke="#fff" stroke-width="24" d="M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304" /><g fill="#070d18" stroke="#38bdf8" stroke-width="12"><circle cx="198" cy="304" r="14" /><circle cx="310" cy="304" r="14" /></g></g></svg>RoveLog</a></header>
+  <main>
+    <h1>How to hide your home before you share a route</h1>
+    <p>Most recordings start and end at the front door, so a shared route can show strangers where you live. Here is how to leave your home out with RoveLog, and what each kind of file still shows.</p>
+    <figure class="wide"><img src="guide-hide-home.jpg" width="1000" height="560" loading="lazy" alt="Two maps of the same ride. On the left the line runs from its real start to its real end. On the right both ends are cut off." /><figcaption>The same ride. Left: as recorded. Right: with “Hide my home in the video”.</figcaption></figure>
+
+    <h2>In a video</h2>
+    <ol>
+      <li>Open <a href="./">RoveLog</a> and choose your travel file.</li>
+      <li>Tick <strong>Hide my home in the video</strong>.</li>
+      <li>Watch the start and the end, then save.</li>
+    </ol>
+    <p>This leaves out at least 1 km around your home. The middle of the hidden area is moved a little, so nobody can find your home by looking for the centre.</p>
+    <p>If your file does not mark a home, RoveLog uses the first and last place, and the place where your trips most often start or end. Google Timeline files usually mark home and work.</p>
+
+    <h2>In a GPX file</h2>
+    <ol>
+      <li>Tap <strong>Get PDF or trail file</strong>.</li>
+      <li>Untick your home, and any other place you want to keep private.</li>
+      <li>Tap <strong>Download GPX</strong>.</li>
+    </ol>
+    <p>The new file leaves out everything within 2 km of those places. It also has <strong>no dates or times</strong>, so it does not show when you were away.</p>
+
+    <h2>In a PDF</h2>
+    <p>Untick your home in the same list. For a PDF you post publicly, also choose <strong>Rounded, to about 1 km</strong>, so the coordinates and links do not point at exact spots.</p>
+    <p><strong>The map in the PDF still shows the whole route, with its start.</strong> If that line begins at your home, send the GPX file or the video instead.</p>
+
+    <h2>What each one still shows</h2>
+    <table>
+      <tr><th>File</th><th>Left out</th><th>Still shown</th></tr>
+      <tr><td>Video</td><td>At least 1 km around your home</td><td>City names, dates and times</td></tr>
+      <tr><td>GPX</td><td>2 km around places you untick, and all times</td><td>The rest of the path, exactly</td></tr>
+      <tr><td>PDF</td><td>Places you untick, and photos near them</td><td>The whole line on the map, and dates</td></tr>
+    </table>
+
+    <h2>Common questions</h2>
+    <h3>Should I share my original file?</h3>
+    <p>Not in public. The recording itself can hold your exact start, every time and every stop. Share a new file made as above.</p>
+    <h3>Does this work for a typed trip?</h3>
+    <p>A typed trip has only the places you typed. Leave your home address out, and start from your city instead.</p>
+    <h3>Does RoveLog see my home?</h3>
+    <p>No. Your file is read in your browser and is never uploaded. Map services can see roughly which areas you view.</p>
+    <p><a class="btn" href="./">Open RoveLog</a></p>
+
+    <nav class="guides" aria-labelledby="more"><h2 id="more">More guides</h2><ul><li><a href="google-timeline-to-video.html">Google Timeline to video</a></li><li><a href="gpx-to-video.html">GPX to video</a></li><li><a href="kml-kmz-to-video.html">KML and KMZ to video</a></li><li><a href="fit-tcx-to-video.html">FIT and TCX to video</a></li><li><a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a></li></ul></nav>
+  </main>
+  <footer>RoveLog · <a href="https://github.com/SuryaDagar/rovelog" rel="noopener">See the code on GitHub</a> · Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a></footer>
+</body>
+</html>

@@ -17,7 +17,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RoveLog", "url": "https://rovelog.in/", "description": "Turn your travel history into a shareable recap video, route PDF and Google Maps links. Your files never leave your device.", "image": "https://rovelog.in/og-map.jpg", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript and an up-to-date browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["Travel videos from Google Timeline, GPX, KML and other route files", "Recap video of any trip", "Route PDF with Google Maps links", "GPX trail files"], "author": {"@type": "Person", "name": "Surya Dagar"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RoveLog", "url": "https://rovelog.in/", "description": "Turn your travel history into a shareable recap video, route PDF and Google Maps links. Your files never leave your device.", "image": "https://rovelog.in/og-map.jpg", "applicationCategory": "TravelApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "Requires JavaScript and an up-to-date browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["Travel videos from Google Timeline, GPX, KML, KMZ, FIT, TCX and other route files", "Videos from a typed trip or an itinerary", "Recap video of any trip", "Route PDF with Google Maps links", "GPX trail files", "Hide your home in the video"], "author": {"@type": "Person", "name": "Surya Dagar"}}</script>
   <script>
     /* Theme and video shape first, so the page never flashes or jumps. Dark, with 9:16 on phones and 16:9
        elsewhere, until the visitor picks something else. Choices from before these defaults are dropped once. */
@@ -75,7 +75,7 @@
     :root {
       color-scheme: dark;
       --bg: #070d18;
-      --surface: rgba(13, 23, 41, 0.80);
+      --surface: rgba(13, 23, 41, 0.95);
       --surface-2: rgba(19, 32, 56, 0.84);
       --surface-3: rgba(24, 41, 71, 0.88);
       --border: rgba(56, 189, 248, 0.20);
@@ -99,7 +99,7 @@
     html[data-theme="light"] {
       color-scheme: light;
       --bg: #faf6ec;
-      --surface: rgba(255, 252, 244, 0.80);
+      --surface: rgba(255, 252, 244, 0.95);
       --surface-2: #fffdf8;
       --surface-3: rgba(2, 132, 199, 0.08);
       --border: rgba(74, 58, 22, 0.14);
@@ -268,17 +268,18 @@
     @media (pointer: coarse) { .stop-grip, .stop-del { height: 44px; } }
 
     /* The start: three ways in */
-    .start-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
-    @media (max-width: 1080px) { .start-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .start-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 11px; align-items: center; width: 100%; min-height: 62px; padding: 9px 13px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface-2); color: var(--text); font-family: inherit; text-align: start; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    /* One row of choices: a sign and a short name. What each one takes is in its title and in the window it opens */
+    .start-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .start-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; min-height: 84px; padding: 12px 8px; border: 1px solid transparent; border-radius: 12px; background: var(--surface-2); color: var(--text); font: 600 14px/1.25 var(--font); text-align: center; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer; transition: background 0.15s, border-color 0.15s; }
+    html[data-theme="light"] .start-card { border-color: var(--border); }
     .start-card:hover, .file-btn-wrap:hover .start-card { border-color: var(--accent); background: var(--surface-3); }
-    .start-card svg { grid-row: 1 / 3; width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .start-card strong { align-self: end; font-size: 14.5px; line-height: 1.25; font-weight: 700; }
-    .start-card span { align-self: start; font-size: 12.5px; line-height: 1.35; color: var(--text-2); }
+    .start-card svg { flex: none; width: 26px; height: 26px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .start-cards .file-btn-wrap { border-radius: 12px; }
     .start-cards .file-btn-wrap:focus-within .start-card { border-color: var(--accent); }
-    @media (max-width: 720px) { .start-cards { grid-template-columns: 1fr; gap: 7px; } }
-    .start-foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 2px 18px; width: 100%; }
+    @media (max-width: 720px) { .start-cards { grid-template-columns: 1fr 1fr; } .start-cards > :last-child { grid-column: 1 / 3; } .start-card { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 56px; padding: 8px 12px; text-align: start; } }
+    .start-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 18px; width: 100%; }
+    .start-foot > .upload-hint { margin: 0; }
+    html:is([data-source="sample"], [data-source="empty"]) .more-options { display: none; }
     .start-foot .start-more[open] { flex: 1 1 100%; }
     .start-more .controls-row { margin: 4px 0 6px; }
     html:is([data-source="sample"], [data-source="empty"]) #btnKeepTrip, html:not([data-source="typed"]) #btnEditTrip { display: none; }
@@ -323,6 +324,8 @@
     .trail-picked h3 { margin: 4px 0; font-size: 16px; overflow-wrap: anywhere; }
     .trail-picked .hide-home { display: flex; }
     .trail-picked .trip-fields { margin-top: 10px; }
+    .ride-ends { margin: 0 0 6px; font-size: 14px; color: var(--text); overflow-wrap: anywhere; }
+    .guide a.ride-live:not([hidden]) { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; }
 
     /* My trips */
     .shelf-list { display: grid; gap: 10px; max-height: 50vh; margin-bottom: 10px; overflow-y: auto; }
@@ -555,18 +558,16 @@
     .upload-bar {
       margin-top: 5px;
       background: var(--surface);
-      border: 1px dashed var(--border-strong);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 8px 11px;
+      padding: 11px 13px;
       transition: border-color 0.2s, background 0.2s;
     }
     .upload-bar.drag-over {
-      border-color: var(--accent);
+      border: 1px dashed var(--accent);
       background: var(--accent-bg);
     }
     .upload-bar.collapsed {
-      border-style: solid;
-      border-color: var(--border);
       padding: 5px 11px;
     }
     .upload-full {
@@ -593,7 +594,7 @@
       align-items: center;
       gap: 6px;
     }
-    .upload-full > :first-child { flex: 1 1 340px; }
+    .upload-full > :first-child { flex: 1 1 0; min-width: 0; }
     .upload-main { justify-content: flex-end; }
     .upload-full > .upload-main { flex: 0 1 460px; }
     .upload-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 16px; width: 100%; }
@@ -1361,46 +1362,48 @@
     <!-- Compact Upload Bar -->
     <section id="uploadBar" class="upload-bar">
       <div class="upload-full">
-        <div>
-          <p id="uploadTitleText" class="upload-title">What do you have?</p>
-          <p class="upload-hint">Pick one to start. Your files stay on this device.</p>
-        </div>
+        <p id="uploadTitleText" class="upload-title">New trip</p>
         <button type="button" class="btn btn-sm" data-open-shelf hidden>My trips</button>
         <button id="btnKeepTrip" type="button" class="btn btn-sm">Back to my video</button>
         <div class="start-cards">
-          <button type="button" class="start-card" data-open-trip>
+          <button type="button" class="start-card" data-open-trip title="Places, coordinates or map links">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><path d="M6 7.5v9M12 5h8M12 19h8"/></svg>
-            <strong>I'll type my trip</strong><span>Places, coordinates or map links</span>
+            Type a trip
           </button>
-          <button type="button" class="start-card" data-open-trail>
+          <button type="button" class="start-card" data-open-ride title="Type its number to see the route">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10.5l6.5 3L12.5 20zM9.5 13.5 21 3"/></svg>
+            Flight or train
+          </button>
+          <button type="button" class="start-card" data-open-trail title="Hikes and treks, by name or place">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19.5 9 7l4 7.5 2.5-4 6 9zM7 11l2 1.6 2-1.4"/></svg>
-            <strong>Find a trail</strong><span>Hikes and treks, by name or place</span>
+            Find a trail
           </button>
-          <button type="button" class="start-card" data-open-plan>
+          <button type="button" class="start-card" data-open-plan title="PDF, Word or pasted text">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>
-            <strong>I have an itinerary</strong><span>PDF, Word or pasted text</span>
+            Itinerary
           </button>
           <div class="file-btn-wrap">
             <button tabindex="-1" type="button" class="start-card">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M4 15v5h16v-5"/></svg>
-              <strong>I have a travel file</strong><span>Google Timeline, GPX and others</span>
+              Google Timeline or GPX
             </button>
             <input id="jsonFileInput" type="file" multiple aria-label="Choose travel files: Google Timeline, GPX and others" title="Choose travel files" />
           </div>
         </div>
         <div class="start-foot">
-          <button type="button" class="link-btn" data-open-guide>How to get my Google Timeline</button>
-          <button type="button" class="link-btn" data-install hidden>Add to Home Screen</button>
           <details class="fold start-more">
             <summary>More ways to start</summary>
             <div class="controls-row">
+              <button type="button" class="btn btn-sm" data-open-guide>How to get my Google Timeline</button>
               <button type="button" class="btn btn-sm" data-open-photos>Add Photos</button>
               <button id="btnTogglePaste" type="button" class="btn btn-sm">Paste a file's text</button>
               <button id="btnSampleTrip" type="button" class="btn btn-sm">Another sample trip</button>
               <button type="button" class="btn btn-sm" data-open-example>Watch an example</button>
+              <button type="button" class="btn btn-sm" data-install hidden>Add to Home Screen</button>
             </div>
             <p class="upload-hint">Travel files: Google Timeline JSON, GPX, KML, KMZ, GeoJSON, TCX, FIT, NMEA, IGC, CSV or ZIP. Itineraries: PDF, DOC, DOCX, RTF or TXT.</p>
           </details>
+          <p class="upload-hint">Your files stay on this device.</p>
         </div>
       </div>
 
@@ -1478,6 +1481,29 @@
       </div>
       <p id="tripStatus" role="status" style="margin:10px 0 0;color:var(--text);"></p>
       <p style="margin:10px 0 0;">To find places and roads, the names in this list, and where those places are, can be sent to free OpenStreetMap search and routing services.</p>
+    </dialog>
+
+    <!-- Check a flight or train -->
+    <dialog id="rideDialog" class="guide" aria-labelledby="rideHeading">
+      <div class="guide-head">
+        <h2 id="rideHeading">Check a flight or train</h2>
+        <button id="btnRideClose" type="button" class="btn btn-sm">Close</button>
+      </div>
+      <form id="rideForm" class="trail-ask">
+        <input id="rideAsk" type="search" class="field-input" maxlength="80" autocomplete="off" enterkeyhint="search" aria-label="Flight or train number, train name, or two cities" placeholder="AI 302, 12951" />
+        <button type="submit" class="btn btn-primary">Check</button>
+      </form>
+      <p id="rideStatus" role="status" style="color:var(--text);"></p>
+      <div id="rideList" class="trail-list"></div>
+      <div id="ridePicked" class="trail-picked" hidden>
+        <h3 id="rideTitle" dir="auto" data-no-tr></h3>
+        <p id="rideEnds" class="ride-ends" dir="auto" data-no-tr></p>
+        <p id="rideNote"></p>
+        <button id="btnRideUse" type="button" class="btn btn-primary" style="width:100%;">Use it in a trip</button>
+        <button id="btnRideOther" type="button" class="link-btn" style="margin-top:8px;">Other trains</button>
+      </div>
+      <a id="rideLive" class="ride-live" target="_blank" rel="noopener noreferrer" hidden>See times and live status</a>
+      <p style="margin:10px 0 0;">A flight number goes to a free flight list (adsbdb). Trains are found inside this page. Live status opens another website.</p>
     </dialog>
 
     <!-- Find a trail -->
@@ -1634,7 +1660,7 @@
       <p><strong>My trips</strong> are kept in this browser, on this device. Typed trips are kept as soon as you make them, and travel files only when you press “Save trip”. You can delete each one in My trips. Your own song is only used on this device and is not kept.</p>
       <p>Some things do come from other services. Like any website, they can see your internet address (IP), and:</p>
       <ul>
-        <li><strong>Maps</strong> (OpenStreetMap) and <strong>heights</strong> (open terrain tiles on Amazon): which map squares are loaded, so roughly the areas you travelled in.</li>
+        <li><strong>Maps</strong> (OpenStreetMap, OpenFreeMap, jsDelivr) and <strong>heights</strong> (open terrain tiles on Amazon): which map squares are loaded, so roughly the areas you travelled in.</li>
         <li><strong>Typed trips</strong> and <strong>itineraries</strong>: your document stays here, and the suggestions while you type come from a list in this page, but place names from the list that RoveLog does not know go to a search service (Photon by komoot, or OpenStreetMap's Nominatim when that does not answer). Map links are read on this device, without opening them. Coordinates without a name can go to the same search service, to find the name of the place. For trips by road, the places' coordinates go to a routing service (routing.openstreetmap.de).</li>
         <li><strong>Trails</strong>: what you search for goes to the same search services and to a trail service (Overpass API), and the coordinates where a trail starts, ends and stops for the night go to the place search.</li>
         <li><strong>Flight numbers</strong>: the number you type goes to a free flight list (adsbdb), to find its airline and cities.</li>
@@ -1922,7 +1948,7 @@
 
         </div>
 
-        <details class="card fold">
+        <details class="card fold more-options">
           <summary>More options: camera, units and time zone</summary>
           <div class="fold-in">
           <div class="form-grid by-three">
@@ -2044,6 +2070,11 @@
       <div style="margin-top:6px;"><button id="btnPrivacy" type="button" class="btn btn-sm">What leaves your device</button> <button type="button" class="btn btn-sm" data-install hidden>Add to Home Screen</button></div>
       <div class="footer-links">
         <a href="google-timeline-to-video.html">Google Timeline to video: the guide</a>
+        <a href="gpx-to-video.html">GPX to video</a>
+        <a href="kml-kmz-to-video.html">KML and KMZ to video</a>
+        <a href="fit-tcx-to-video.html">FIT and TCX to video</a>
+        <a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a>
+        <a href="hide-home-location-gpx-pdf.html">Hide your home before sharing</a>
         <a href="https://github.com/SuryaDagar/rovelog/issues/new?title=Problem%3A%20&amp;body=What%20happened%3F%0A%0A%0AWhat%20did%20you%20expect%3F%0A%0A%0AWhich%20phone%20or%20computer%2C%20and%20which%20browser%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20attach%20your%20Timeline%20file%2C%20or%20pictures%20that%20show%20your%20home.%29" target="_blank" rel="noopener">Report issue</a>
         <a href="https://github.com/SuryaDagar/rovelog" target="_blank" rel="noopener">See the code on GitHub</a>
       </div>
@@ -2311,8 +2342,8 @@
     function classifyMode(rawType) {
       const s = String(rawType || '').toUpperCase();
       if (s.includes('FLY') || s.includes('AIR') || s.includes('PLANE')) return 4;
-      if (s.includes('MOTORCYCL') || s.includes('SCOOTER') || s.includes('TWO_WHEELER')) return 1;
-      if (s.includes('CYCL') || s.includes('BICYCL') || s.includes('BIKE')) return 2;
+      if (/MOTOR.?(?:CYCL|BIK)/.test(s) || s.includes('SCOOTER') || s.includes('TWO_WHEELER')) return 1;
+      if (s.includes('CYCL') || s.includes('BICYCL') || s.includes('BIK')) return 2; // "Biking" in TCX files
       if (s.includes('WALK') || s.includes('RUN') || s.includes('FOOT') || s.includes('HIK')) return 3;
       if (s.includes('TRAIN') || s.includes('SUBWAY') || s.includes('TRAM') || s.includes('RAIL') || s.includes('METRO')) return 5;
       if (s.includes('BUS') || s.includes('COACH')) return 6;
@@ -2673,7 +2704,7 @@
         return surfaces[n];
       }
       onmessage = async (e) => {
-        const { key, bmp, hd, paint, detail } = e.data;
+        const { id: name, bmp, hd, paint, detail } = e.data;
         try {
           const n = hd ? ${TILE_SIZE * 2} : ${TILE_SIZE};
           const g = surface(n), enlarged = bmp.width < n;
@@ -2684,9 +2715,9 @@
           if (enlarged) sharpenPixels(id.data, n, n);
           if (paint) recolorNatural(id.data, PAINTS[paint], detail);
           const out = await createImageBitmap(id);
-          postMessage({ key, out }, [out]);
+          postMessage({ id: name, out }, [out]);
         } catch (_) {
-          postMessage({ key, out: null });
+          postMessage({ id: name, out: null });
         }
       };`;
 
@@ -2736,6 +2767,169 @@
     const isDetail = (key) => parseInt(key, 10) >= DETAIL_Z;
     const wantsHd = (key) => state.groupMode === 'city' && isDetail(key);
 
+    /* OPENFREEMAP: a second map. It sends map data instead of pictures, so the pictures are drawn here, in OpenStreetMap's
+       usual colours, and every style goes on working. Videos use it, because OpenStreetMap asks sites not to load a whole
+       route ahead; it also takes over when OpenStreetMap does not answer. Its drawing tool (MapLibre) loads only then.
+       Drawn in blocks of 4 x 4 pictures, with a margin for names that cross the edge. */
+    const vectorMap = (() => {
+      const T = 256, N = 4, EDGE = 192, SIZE = N * T + 2 * EDGE;
+      const LIB = 'https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js', LIB_HASH = 'sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF';
+      const name = ['coalesce', ['get', 'name:en'], ['get', 'name:latin'], ['get', 'name']];
+      const z = (...s) => ['interpolate', ['exponential', 1.5], ['zoom'], ...s];
+      const road = (id, kinds, min, casing, colour, w) => [
+        { id: id + '-edge', type: 'line', source: 'm', 'source-layer': 'transportation', minzoom: Math.max(min, 9), filter: ['all', ['in', ['get', 'class'], ['literal', kinds]], ['!=', ['get', 'brunnel'], 'tunnel']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': casing, 'line-width': z(...w.map((v, i) => i % 2 ? v + (v > 2 ? 1.6 : 0.8) : v)) } },
+        { id, type: 'line', source: 'm', 'source-layer': 'transportation', minzoom: min, filter: ['in', ['get', 'class'], ['literal', kinds]], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': colour, 'line-width': z(...w) } }];
+      const fill = (id, layer, colour, filter, extra = {}) => ({ id, type: 'fill', source: 'm', 'source-layer': layer, ...(filter ? { filter } : {}), ...(extra.minzoom ? { minzoom: extra.minzoom } : {}), paint: { 'fill-color': colour, 'fill-antialias': extra.soft !== true, ...(extra.opacity ? { 'fill-opacity': extra.opacity } : {}) } });
+      const is = (...k) => ['in', ['get', 'class'], ['literal', k]], sub = (...k) => ['in', ['get', 'subclass'], ['literal', k]];
+      const words = (id, layer, filter, size, colour, opt = {}) => ({ id, type: 'symbol', source: 'm', 'source-layer': layer, ...(opt.min ? { minzoom: opt.min } : {}), ...(opt.max ? { maxzoom: opt.max } : {}), filter,
+        layout: { 'text-field': opt.field || name, 'text-font': [opt.font || 'Noto Sans Regular'], 'text-size': size, 'text-max-width': 7, ...(opt.line ? { 'symbol-placement': 'line', 'text-max-angle': 30 } : {}), ...(opt.rank ? { 'symbol-sort-key': ['coalesce', ['get', 'rank'], 99] } : {}), 'text-padding': opt.pad || 3 },
+        paint: { 'text-color': colour, 'text-halo-color': opt.halo || 'rgba(255,255,255,0.85)', 'text-halo-width': 1.3 } });
+      const style = () => ({
+        version: 8, glyphs: 'ofm://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+        sources: { m: { type: 'vector', url: 'ofm://tiles.openfreemap.org/planet' } },
+        layers: [
+          { id: 'land', type: 'background', paint: { 'background-color': '#f2efe9' } },
+          fill('farm', 'landcover', '#eef0d5', is('farmland')), fill('homes', 'landuse', '#e0dfdf', is('residential', 'suburb', 'neighbourhood'), { opacity: 0.8 }), fill('work', 'landuse', '#ebdbe8', is('commercial', 'industrial', 'retail'), { opacity: 0.7 }),
+          fill('park', 'park', '#c8facc', is('public_park'), { opacity: 0.55 }), fill('grass', 'landcover', '#cdebb0', is('grass')), fill('wood', 'landcover', '#add19e', is('wood')), fill('marsh', 'landcover', '#d6e8c8', is('wetland')),
+          fill('ice', 'landcover', '#ddecec', is('ice')), fill('sand', 'landcover', '#f5e9c6', is('sand')), fill('green', 'landuse', '#cdebb0', is('cemetery', 'pitch', 'playground')),
+          { id: 'river', type: 'line', source: 'm', 'source-layer': 'waterway', filter: ['!=', ['get', 'brunnel'], 'tunnel'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#aad3df', 'line-width': ['interpolate', ['exponential', 1.4], ['zoom'], 7, ['match', ['get', 'class'], 'river', 0.8, 0.2], 14, ['match', ['get', 'class'], 'river', 5, 1.5]] } },
+          fill('water', 'water', '#aad3df', ['!=', ['get', 'brunnel'], 'tunnel']),
+          fill('runway-area', 'aeroway', '#dadae0', ['==', ['geometry-type'], 'Polygon'], { minzoom: 10 }), fill('building', 'building', '#d9d0c9', null, { minzoom: 13 }),
+          { id: 'path', type: 'line', source: 'm', 'source-layer': 'transportation', minzoom: 12, filter: is('path', 'track'), paint: { 'line-color': '#fa8072', 'line-width': z(12, 0.6, 16, 1.6), 'line-dasharray': [3, 1.5] } },
+          ...road('minor', ['minor', 'service'], 11.5, '#c8c4bf', '#ffffff', [11, 0.5, 13, 1.6, 16, 7]), ...road('tertiary', ['tertiary'], 9.5, '#b5b0a8', '#ffffff', [9, 0.6, 12, 2, 16, 11]), ...road('secondary', ['secondary'], 8, '#a8ad5b', '#f7fabf', [8, 0.7, 12, 3, 16, 14]),
+          ...road('primary', ['primary'], 6.5, '#b88a4c', '#fcd6a4', [6, 0.6, 10, 2, 16, 16]), ...road('trunk', ['trunk'], 5, '#cb6a52', '#f9b29c', [5, 0.7, 10, 2.6, 16, 17]), ...road('motorway', ['motorway'], 4, '#c24e6b', '#e892a2', [4, 0.6, 10, 3, 16, 18]),
+          { id: 'rail', type: 'line', source: 'm', 'source-layer': 'transportation', minzoom: 8, filter: is('rail'), paint: { 'line-color': '#9a9a9a', 'line-width': z(8, 0.5, 14, 1.6) } },
+          { id: 'state', type: 'line', source: 'm', 'source-layer': 'boundary', minzoom: 3, filter: ['all', ['==', ['get', 'admin_level'], 4], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#b39ab8', 'line-width': z(3, 0.5, 10, 1.6), 'line-dasharray': [4, 2] } },
+          { id: 'country', type: 'line', source: 'm', 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1], ['!=', ['get', 'disputed'], 1]], layout: { 'line-join': 'round' }, paint: { 'line-color': '#8d618b', 'line-width': z(1, 0.7, 5, 1.3, 12, 2.6) } },
+          { id: 'disputed', type: 'line', source: 'm', 'source-layer': 'boundary', filter: ['all', ['==', ['get', 'admin_level'], 2], ['==', ['get', 'disputed'], 1], ['!=', ['get', 'maritime'], 1]], paint: { 'line-color': '#8d618b', 'line-width': z(1, 0.7, 5, 1.2, 12, 2), 'line-dasharray': [2, 2] } },
+          words('w-road', 'transportation_name', is('motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'minor'), z(12, 9, 16, 12), '#333', { min: 12.5, line: true }),
+          words('w-water', 'water_name', ['==', ['geometry-type'], 'Point'], z(1, 9, 8, 13), '#4d80b3', { halo: 'rgba(255,255,255,0.5)' }), words('w-peak', 'mountain_peak', ['<=', ['get', 'rank'], 2], 10, '#8a4a1c', { min: 10 }),
+          words('w-place', 'poi', ['<=', ['get', 'rank'], 6], 10, '#734a08', { min: 14, rank: true }),
+          words('w-village', 'place', is('village', 'hamlet', 'suburb', 'neighbourhood', 'quarter'), z(10, 9, 15, 13), '#444', { min: 10, rank: true }), words('w-town', 'place', is('town'), z(7, 9.5, 14, 17), '#333', { min: 6.5, rank: true }),
+          words('w-state', 'place', is('state', 'province'), z(4, 9, 7, 12), '#85618f', { min: 4, max: 7.5, rank: true }), words('w-city', 'place', is('city'), z(3, 10, 7, 12.5, 12, 20), '#222', { min: 3, max: 15, rank: true }),
+          words('w-country', 'place', is('country'), z(1, 9.5, 5, 15), '#67456b', { max: 7, rank: true, font: 'Noto Sans Bold' })]
+      });
+
+      // OpenFreeMap's rules allow four requests at a time
+      let busy = 0;
+      const line = [];
+      const next = () => { while (busy < 4 && line.length) { busy++; line.shift()(); } };
+      async function ask(url, signal) {
+        for (let turn = 0; ; turn++) {
+          await new Promise((r) => { line.push(r); next(); });
+          const stop = new AbortController(), off = () => stop.abort(), slow = setTimeout(off, 25000);
+          if (signal) { if (signal.aborted) off(); signal.addEventListener('abort', off); }
+          try {
+            const r = await fetch(url, { signal: stop.signal });
+            if (!r.ok) throw new Error(`map data: ${r.status}`);
+            return await r.arrayBuffer();
+          } catch (e) {
+            if (turn > 1 || (signal && signal.aborted)) throw e;
+          } finally {
+            clearTimeout(slow);
+            if (signal) signal.removeEventListener('abort', off);
+            busy--; next();
+          }
+          await new Promise((r) => setTimeout(r, 600 * (turn + 1)));
+        }
+      }
+
+      let lib = null, map = null, box = null, starting = null, chain = Promise.resolve(), wrong = 0, bad = 0, offUntil = 0;
+      const kept = new Map(), jobs = new Map();
+      const loadLib = () => lib || (lib = new Promise((ok, no) => {
+        const s = document.createElement('script');
+        s.src = LIB; s.integrity = LIB_HASH; s.crossOrigin = 'anonymous';
+        s.onload = ok;
+        s.onerror = () => { lib = null; s.remove(); no(new Error('the map drawing tool did not load')); };
+        document.head.append(s);
+      }));
+      function rest() {
+        for (const b of kept.values()) b.close();
+        kept.clear();
+        if (map) map.remove();
+        if (box) box.remove();
+        map = box = starting = null;
+      }
+      async function begin() {
+        await loadLib();
+        const g = window.maplibregl, before = wrong;
+        g.addProtocol('ofm', async (p, c) => {
+          const b = await ask(p.url.replace('ofm://', 'https://'), c.signal);
+          if (p.type !== 'json') return { data: b };
+          const list = JSON.parse(new TextDecoder().decode(b)); // where this week's map data is
+          list.tiles = list.tiles.map((t) => t.replace('https://', 'ofm://'));
+          return { data: list };
+        });
+        box = document.createElement('div');
+        box.style.cssText = `position:fixed;left:-9999px;top:0;width:${SIZE}px;height:${SIZE}px;visibility:hidden;pointer-events:none`;
+        box.setAttribute('aria-hidden', 'true');
+        document.body.append(box);
+        // It waits for an animation frame to start, and a page in the background gets none: a timer stands in
+        const frame = window.requestAnimationFrame;
+        window.requestAnimationFrame = (f) => {
+          let done = false;
+          const go = () => { if (!done) { done = true; f(performance.now()); } };
+          setTimeout(go, 250);
+          return frame.call(window, go);
+        };
+        try { map = new g.Map({ container: box, style: style(), center: [0, 0], zoom: 1, minZoom: -2, pixelRatio: 1, interactive: false, attributionControl: false, fadeDuration: 0, trackResize: false, refreshExpiredTiles: false,
+          canvasContextAttributes: { preserveDrawingBuffer: true, antialias: false }, transformConstrain: (center, zoom) => ({ center, zoom }) }); } finally { window.requestAnimationFrame = frame; }
+        map.on('error', () => { wrong++; });
+        for (let k = 0; !map.isStyleLoaded(); k++) { if (k > 600 || wrong > before) throw new Error('the map did not start'); map.redraw(); await new Promise((r) => setTimeout(r, 30)); }
+      }
+      const start = () => starting || (starting = begin().catch((e) => { rest(); offUntil = performance.now() + 30000; throw e; }));
+      /* Can it be used? Gives up after 20 seconds, and looks again half a minute after a failure */
+      const ready = () => performance.now() < offUntil ? Promise.resolve(false)
+        : Promise.race([start().then(() => true, () => false), new Promise((r) => setTimeout(() => r(false), 20000))]);
+
+      /* Draws until nothing is missing. It asks for each picture itself, so it also works in a background tab */
+      async function settle(m) {
+        let idle = false;
+        const t0 = performance.now(), on = () => { idle = true; };
+        m.on('idle', on);
+        while (!idle && m === map && performance.now() - t0 < 60000) {
+          m.redraw();
+          if (!idle) await new Promise((r) => setTimeout(r, busy ? 12 : 0));
+        }
+        if (m === map) m.off('idle', on);
+        return idle;
+      }
+      async function block(z, bx, by, ratio) {
+        await start();
+        const m = map, n = 2 ** z, before = wrong, cut = [];
+        if (m.getPixelRatio() !== ratio) m.setPixelRatio(ratio);
+        const lat = Math.atan(Math.sinh(Math.PI * (1 - 2 * (by * N + N / 2) / n))) * 180 / Math.PI;
+        m.jumpTo({ center: [(bx * N + N / 2) / n * 360 - 180, lat], zoom: z - 1 });
+        // A block with a part missing is not used: the other map stands in
+        if (!await settle(m) || wrong > before || m !== map) throw new Error('part of the map is missing');
+        const c = m.getCanvas();
+        for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+          if (bx * N + x < n && by * N + y < n) cut.push(createImageBitmap(c, (EDGE + x * T) * ratio, (EDGE + y * T) * ratio, T * ratio, T * ratio).then((b) => kept.set(`${z}/${bx * N + x}/${by * N + y}/${ratio}`, b)));
+        }
+        await Promise.all(cut);
+        const most = ratio > 1 ? 64 : 256;
+        while (kept.size > most) { const k = kept.keys().next().value; kept.get(k).close(); kept.delete(k); }
+      }
+      /* One 256px picture, or 512px when sharp. Gives null when it cannot be made */
+      async function tile(z, x, y, sharp) {
+        const ratio = sharp ? 2 : 1, key = `${z}/${x}/${y}/${ratio}`, bk = `${z}/${x >> 2}/${y >> 2}/${ratio}`;
+        if (!kept.has(key)) {
+          if (performance.now() < offUntil) return null;
+          if (!jobs.has(bk)) {
+            const job = chain.then(() => block(z, x >> 2, y >> 2, ratio));
+            chain = job.then(() => { bad = 0; }, () => { if (++bad >= 3) { bad = 0; offUntil = performance.now() + 30000; } }).then(() => { jobs.delete(bk); });
+            jobs.set(bk, job);
+          }
+          try { await jobs.get(bk); } catch (_) { return null; }
+        }
+        const b = kept.get(key);
+        kept.delete(key);
+        return b || null;
+      }
+      return { ready, tile, rest };
+    })();
+    const mapCredit = (src = tileMgr.source) => src === 'ofm' ? 'OpenFreeMap © OpenMapTiles Data from OpenStreetMap' : '© OpenStreetMap contributors';
+
     const REFUSED_TEXT = 'OpenStreetMap could not load here. Open RoveLog from its own web address to see the map.';
     class OSMTileManager {
       constructor() {
@@ -2757,6 +2951,10 @@
         this.bakeCtx = this.bakeCanvas.getContext('2d', { willReadFrequently: true });
         this.workerJobs = new Map();
         this.failures = new Map();
+        this.source = 'osm';   // or 'ofm': the map in use
+        this.osmOut = false;
+        this.misses = 0;
+        this.parked = null;
         this.pumpScheduled = false;
         this.worker = this.createWorker();
       }
@@ -2766,11 +2964,11 @@
           if (typeof Worker !== 'function' || typeof OffscreenCanvas !== 'function' || typeof createImageBitmap !== 'function') return null;
           const url = URL.createObjectURL(new Blob([BAKE_WORKER_SRC()], { type: 'text/javascript' }));
           const w = new Worker(url);
-          w.onmessage = (e) => this.finishJob(e.data.key, e.data.out);
+          w.onmessage = (e) => this.finishJob(e.data.id, e.data.out);
           w.onerror = (e) => {
             if (e && e.preventDefault) e.preventDefault();
             this.worker = null;
-            for (const key of Array.from(this.workerJobs.keys())) this.finishJob(key, null);
+            for (const id of Array.from(this.workerJobs.keys())) this.finishJob(id, null);
           };
           return w;
         } catch (_) {
@@ -2778,10 +2976,16 @@
         }
       }
 
-      finishJob(key, baked) {
-        const job = this.workerJobs.get(key);
+      finishJob(id, baked) {
+        const job = this.workerJobs.get(id);
         if (!job) return;
-        this.workerJobs.delete(key);
+        this.workerJobs.delete(id);
+        const key = job.key;
+        if (!job.light && job.src !== this.source) { // the other map is in use by now
+          if (baked && baked.close) baked.close();
+          job.resolve();
+          return;
+        }
         if (!job.light && job.style !== state.style) { // the style changed while this tile was being coloured
           if (baked && baked.close) baked.close();
           if (painted()) this.bake(key, job.img, false).then(job.resolve); else job.resolve();
@@ -2802,15 +3006,15 @@
       bake(key, img, immediate) {
         if (this.darkCache.has(key)) return Promise.resolve();
         if (this.worker) {
-          const running = this.workerJobs.get(key);
+          const id = `${this.source}:${key}`, running = this.workerJobs.get(id);
           if (running) return running.promise;
-          const job = { img, style: state.style };
+          const job = { key, img, src: this.source, style: state.style };
           job.promise = new Promise((resolve) => { job.resolve = resolve; });
-          this.workerJobs.set(key, job);
+          this.workerJobs.set(id, job);
           createImageBitmap(img).then((bmp) => {
-            if (this.worker) this.worker.postMessage({ key, bmp, hd: wantsHd(key), paint: job.style, detail: isDetail(key) }, [bmp]);
-            else this.finishJob(key, null);
-          }).catch(() => this.finishJob(key, null));
+            if (this.worker) this.worker.postMessage({ id, bmp, hd: wantsHd(key), paint: job.style, detail: isDetail(key) }, [bmp]);
+            else this.finishJob(id, null);
+          }).catch(() => this.finishJob(id, null));
           return job.promise;
         }
         if (immediate) this.setCached(this.darkCache, key, this.bakeDarkTile(img, isDetail(key)));
@@ -2823,11 +3027,11 @@
       /* Light theme: enlarge and sharpen a street-level tile. */
       sharpenLight(key, img) {
         if (!this.worker || !wantsHd(key)) return Promise.resolve(img);
-        const id = `light:${key}`, job = { img, light: true };
+        const id = `light:${this.source}:${key}`, job = { img, light: true };
         job.promise = new Promise((resolve) => { job.resolve = resolve; });
         this.workerJobs.set(id, job);
         createImageBitmap(img).then((bmp) => {
-          if (this.worker) this.worker.postMessage({ key: id, bmp, hd: true, paint: '' }, [bmp]);
+          if (this.worker) this.worker.postMessage({ id, bmp, hd: true, paint: '' }, [bmp]);
           else this.finishJob(id, null);
         }).catch(() => this.finishJob(id, null));
         return job.promise;
@@ -3009,22 +3213,117 @@
         }
       }
 
+      /* One picture of the map, from either service */
+      async picture(src, z, x, y, sharp) {
+        if (src === 'osm') return this.loadTile(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`);
+        const pic = await vectorMap.tile(z, x, y, sharp);
+        return pic && z >= 5 && z <= 7 && !this.osmOut ? this.withForest(pic, z, x, y) : pic;
+      }
+
+      /* OpenFreeMap has no forests in wide views (levels 5 to 7). They come from OpenStreetMap's picture one level
+         wider, so a whole video needs only a few. Its names leave gaps in the green; those are closed. */
+      forest(z, x, y) {
+        const key = `${z}/${x}/${y}`;
+        if (!this.forests) this.forests = new Map();
+        if (!this.forests.has(key)) {
+          this.forests.set(key, this.loadWithImage(`https://tile.openstreetmap.org/${key}.png`).then((img) => {
+            if (!img) { this.forests.delete(key); return null; }
+            const n = TILE_SIZE, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
+            c.width = c.height = n;
+            g.drawImage(img, 0, 0, n, n);
+            const id = g.getImageData(0, 0, n, n), d = id.data;
+            let a = new Float32Array(n * n);
+            for (let i = 0; i < a.length; i++) a[i] = Math.max(0, Math.min(1, (Math.min(d[i * 4 + 1] - d[i * 4], d[i * 4 + 1] - d[i * 4 + 2]) - 1) / 16));
+            for (const pick of [Math.max, Math.min]) for (const step of [1, n]) { // grow, then shrink back
+              const b = a.slice();
+              for (let i = step; i < a.length - step; i++) b[i] = pick(a[i - step], a[i], a[i + step]);
+              a = b;
+            }
+            for (let i = 0; i < a.length; i++) { d[i * 4] = 173; d[i * 4 + 1] = 209; d[i * 4 + 2] = 158; d[i * 4 + 3] = a[i] * 255; }
+            g.putImageData(id, 0, 0);
+            return c;
+          }));
+          if (this.forests.size > 60) this.forests.delete(this.forests.keys().next().value);
+        }
+        return this.forests.get(key);
+      }
+      async withForest(pic, z, x, y) {
+        const up = z > 5 ? 1 : 0, green = await this.forest(z - up, x >> up, y >> up).catch(() => null);
+        if (!green) return pic;
+        const c = document.createElement('canvas'), g = c.getContext('2d'), part = green.width >> up;
+        c.width = c.height = pic.width;
+        g.drawImage(pic, 0, 0);
+        if (pic.close) pic.close();
+        g.globalCompositeOperation = 'darken'; // lettering, roads and borders stay on top
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(green, up ? (x & 1) * part : 0, up ? (y & 1) * part : 0, part, part, 0, 0, c.width, c.height);
+        return c;
+      }
+
+      /* Changes to the other map. Their pictures never mix, so each has its own store. OpenStreetMap's is
+         kept aside during a video, if it is small, so the preview is back at once. */
+      useSource(src) {
+        if (src === this.source) return;
+        const look = `${state.style}|${state.mapMode}|${state.groupMode}`, back = this.parked;
+        const units = (this.lightCache.units || 0) + (this.darkCache.units || 0);
+        this.parked = this.source === 'osm' && units <= 300 ? { look, light: this.lightCache, dark: this.darkCache } : null;
+        const use = src === 'osm' && back && back.look === look ? back : { light: new Map(), dark: new Map() };
+        this.lightCache = use.light;
+        this.darkCache = use.dark;
+        this.clearQueue();
+        this.inflight.clear();
+        this.failures.clear();
+        this.source = src;
+      }
+
+      /* All pictures for one printed page, from one map: the other is tried when some do not arrive */
+      async loadSheet(jobs, z) {
+        const n = 1 << z, order = await this.isRefused() ? [] : this.source === 'ofm' ? ['ofm', 'osm'] : ['osm', 'ofm'];
+        let best = { done: [], missing: 1, src: this.source };
+        for (const src of order) {
+          if (src === 'osm' ? this.osmOut : !await vectorMap.ready()) continue;
+          const todo = jobs.slice(), sheet = { done: [], missing: 0, src };
+          let late = false;
+          await Promise.race([Promise.all(Array.from({ length: 6 }, async () => {
+            while (todo.length && !late) {
+              const [tx, ty] = todo.shift(), img = await this.picture(src, z, ((tx % n) + n) % n, ty, false);
+              if (late) return;
+              if (img) sheet.done.push([img, tx, ty]); else sheet.missing++;
+            }
+          })), new Promise((r) => setTimeout(() => { late = true; r(); }, src === 'ofm' ? 40000 : 20000))]);
+          sheet.missing = jobs.length - sheet.done.length;
+          if (sheet.done.length > best.done.length) best = sheet;
+          if (!sheet.missing) break;
+        }
+        if (this.source === 'osm' && !state.exporting) vectorMap.rest();
+        return best;
+      }
+
       /* OpenStreetMap refuses pages that send no web address (opened from disk, some embeds) and
          answers with the same "403" picture for every tile, marked as a success. So ask once for two
-         different places: identical pictures mean refused, and the app says so. A server that is only
-         busy or down is not a refusal: tiles go on trying, and the question is asked again later. */
+         different places: identical pictures mean refused. Refused, busy or down, OpenFreeMap takes over
+         for the rest of the visit. Only when that does not work either does this say yes, and the app
+         says so; a server that is only busy or down is asked again later. */
       isRefused() {
         if (!this.refusal) {
           const again = (sec) => setTimeout(() => { this.refusal = null; requestRender(false); }, sec * 1000);
           const ask = (t) => fetch(`https://tile.openstreetmap.org/${t}.png`, { signal: AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined });
-          this.refusal = location.protocol === 'file:' ? Promise.resolve(true)
+          const answer = location.protocol === 'file:' ? Promise.resolve('refused')
             : Promise.all(['0/0/0', '1/1/0'].map(ask)).then(async (r) => {
-              if (!r[0].ok || !r[1].ok) { again(30); return r.some((q) => q.status === 403); }
+              if (!r[0].ok || !r[1].ok) return r.some((q) => q.status === 403) ? 'refused' : 'down';
               const [p, q] = (await Promise.all(r.map((x) => x.arrayBuffer()))).map((x) => new Uint8Array(x));
-              return p.length === q.length && p.every((v, i) => v === q[i]);
-            }).catch(() => { again(30); return false; });
+              return p.length === q.length && p.every((v, i) => v === q[i]) ? 'refused' : '';
+            }).catch(() => 'down');
+          this.refusal = answer.then(async (no) => {
+            this.osmOut = !!no;
+            if (!no) return false;
+            if (this.source === 'ofm') return false;
+            if (await vectorMap.ready()) { this.useSource('ofm'); requestRender(true); return false; }
+            again(30);
+            return no === 'refused';
+          });
           this.refusal.then((no) => {
-            if (no) { this.told = true; showError(REFUSED_TEXT); }
+            if (no) { if (!this.told) showError(REFUSED_TEXT); this.told = true; } // once, though it is asked again
             else if (this.told) { this.told = false; if ($('errorBannerText').textContent === REFUSED_TEXT) clearError(); }
           });
         }
@@ -3034,7 +3333,7 @@
       fetchTile(item, immediateBake) {
         const running = this.inflight.get(item.key);
         if (running) return running;
-        const p = this.fetchTileNow(item, immediateBake).finally(() => this.inflight.delete(item.key));
+        const p = this.fetchTileNow(item, immediateBake).finally(() => { if (this.inflight.get(item.key) === p) this.inflight.delete(item.key); });
         this.inflight.set(item.key, p);
         return p;
       }
@@ -3042,17 +3341,22 @@
       async fetchTileNow(item, immediateBake) {
         const refused = this.isRefused();
         if ((this.told || location.protocol === 'file:') && await refused) return false;
+        const src = this.source, changed = () => src !== this.source;
         let img = this.lightCache.get(item.key);
         if (!img) {
-          img = await this.loadTile(`https://tile.openstreetmap.org/${item.z}/${item.x}/${item.y}.png`);
-          if (await refused) return false;
+          img = await this.picture(src, item.z, item.x, item.y, wantsHd(item.key));
+          if (src === 'osm' && await refused) return false;
+          if (changed()) return this.fetchTileNow(item, immediateBake);
           if (!img) {
+            if (src === 'osm' && ++this.misses >= 6) { this.misses = 0; this.refusal = null; } // is it down? Ask again
             const n = (this.failures.get(item.key) || { n: 0 }).n + 1;
             this.failures.set(item.key, { n, until: performance.now() + Math.min(60000, 1000 * 2 ** n) });
             return false;
           }
           this.failures.delete(item.key);
+          this.misses = 0;
           if (!painted()) img = await this.sharpenLight(item.key, img);
+          if (changed()) return this.fetchTileNow(item, immediateBake);
           this.setCached(this.lightCache, item.key, img);
         }
         if (painted() || item.isDark) {
@@ -3065,8 +3369,8 @@
       }
 
       async preloadList(tiles, isDark, onProgress, cancelled) {
-        if (!tiles.length) { if (onProgress) onProgress(1); return; }
-        let done = 0;
+        if (!tiles.length) { if (onProgress) onProgress(1); return 0; }
+        let done = 0, lost = 0;
         const total = tiles.length;
         const cache = this.getCache(isDark);
         const missing = [];
@@ -3080,12 +3384,13 @@
         const workers = Array.from({ length: 6 }, async () => {
           while (idx < missing.length && !(cancelled && cancelled())) {
             const item = missing[idx++];
-            await this.fetchTile(item, true);
+            if (!await this.fetchTile(item, true)) lost++;
             done++;
             if (onProgress) onProgress(done / total);
           }
         });
         await Promise.all(workers);
+        return lost;
       }
     }
 
@@ -4863,7 +5168,7 @@
       },
       idle() { return this.active || this.queue.length ? new Promise((r) => this.waiters.push(r)) : Promise.resolve(); },
       async load(x, y) {
-        if (await tileMgr.isRefused()) return true;
+        if (await tileMgr.isRefused() || tileMgr.osmOut) return true; // OpenFreeMap has no forests this wide
         const img = await tileMgr.loadWithImage(`https://tile.openstreetmap.org/5/${x}/${y}.png`);
         if (!img) return false;
         const n = this.size / 32;
@@ -6025,7 +6330,7 @@
       ctx.textAlign = 'right';
       ctx.textBaseline = 'alphabetic';
       ctx.fillStyle = own && state.review ? 'rgba(255, 255, 255, 0.80)' : own ? own.credit : darkMap() ? 'rgba(182, 203, 230, 0.85)' : 'rgba(30, 41, 59, 0.85)';
-      ctx.fillText('© OpenStreetMap contributors', W - 8 * s, H - 4 * s);
+      ctx.fillText(mapCredit(), W - 8 * s, H - 4 * s);
       ctx.restore();
     }
 
@@ -6816,10 +7121,16 @@
         if (large && !largeEnc) throw new Error('this device cannot make a video this large. Please choose a smaller size.');
         if (state.viewMode === '3d') mapBuf.width = mapBuf.height = short >= 1000
           ? Math.max(MAP_BUF_EXPORT, MAP_BUF_PREVIEW, large ? Math.min(MAP_BUF_LIMIT, short >= 2160 ? 6144 : 4096) : 0) : MAP_BUF_EXPORT;
-        await tileMgr.preloadList(collectRouteTiles(W, H, 0, state.durationSec, EXPORT_MAX_TILES), darkMap(), (p) => {
+        // The whole route's map, from OpenFreeMap; from OpenStreetMap only when that does not work
+        if (await vectorMap.ready()) tileMgr.useSource('ofm');
+        const loadRoute = () => tileMgr.preloadList(collectRouteTiles(W, H, 0, state.durationSec, EXPORT_MAX_TILES), darkMap(), (p) => {
           if ($('exportProgFill')) $('exportProgFill').style.width = `${Math.round(p * 18)}%`;
           if ($('exportProgText')) $('exportProgText').textContent = `Preloading map tiles (${Math.round(p * 100)}%)...`;
         }, () => state.exportAbort);
+        if (await loadRoute() && !state.exportAbort && await loadRoute() && !state.exportAbort && tileMgr.source === 'ofm' && !tileMgr.osmOut) {
+          tileMgr.useSource('osm');
+          await loadRoute();
+        }
         await Promise.race([greenCover.idle(), new Promise((r) => setTimeout(r, 15000))]);
         if (state.exportAbort) throw new Error('Export cancelled.');
 
@@ -6981,6 +7292,7 @@
         }
       } finally {
         state.exporting = false;
+        if (!tileMgr.osmOut) { tileMgr.useSource('osm'); vectorMap.rest(); }
         letSleep();
         climbHurry = false;
         canvas.width = prevW;
@@ -7620,22 +7932,11 @@
 
       g.fillStyle = '#aad3df';
       g.fillRect(0, 0, W, H);
-      const refused = await tileMgr.isRefused();
       const z = Math.max(1, Math.min(16, Math.round(zoom - 0.75))), n = 1 << z, size = world / n, jobs = [];
-      if (!refused) {
-        for (let ty = Math.max(0, Math.floor(-oy / size)); ty < n && ty * size + oy < H; ty++) {
-          for (let tx = Math.floor(-ox / size); tx * size + ox < W; tx++) jobs.push([tx, ty]);
-        }
+      for (let ty = Math.max(0, Math.floor(-oy / size)); ty < n && ty * size + oy < H; ty++) {
+        for (let tx = Math.floor(-ox / size); tx * size + ox < W; tx++) jobs.push([tx, ty]);
       }
-      let missing = refused ? 1 : 0;
-      const loaded = [];
-      await Promise.race([Promise.all(Array.from({ length: 6 }, async () => {
-        while (jobs.length) {
-          const [tx, ty] = jobs.shift();
-          const img = await tileMgr.loadTile(`https://tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png`);
-          if (img) loaded.push([img, tx, ty]); else missing++;
-        }
-      })), new Promise((r) => setTimeout(() => { missing += jobs.length ? 1 : 0; jobs.length = 0; r(); }, 20000))]);
+      const { done: loaded, missing, src } = await tileMgr.loadSheet(jobs, z);
       if (missing) {
         // Built-in coastlines stand in wherever the map could not load
         for (let wrap = -1; wrap <= 2; wrap++) {
@@ -7703,9 +8004,9 @@
         g.font = `700 ${t.length > 2 ? 20 : 26}px ${PDF_FACE}`;
         g.fillText(t, x, y + 1);
       }
-      if (!refused) {
+      if (loaded.length) {
         g.font = `400 20px ${PDF_FACE}`;
-        const credit = '© OpenStreetMap contributors', w = g.measureText(credit).width;
+        const credit = mapCredit(src), w = g.measureText(credit).width;
         g.fillStyle = 'rgba(255, 255, 255, 0.82)';
         g.fillRect(W - w - 16, H - room.bottom - 2, w + 16, 32);
         g.fillStyle = '#1e293b';
@@ -9054,7 +9355,12 @@
       const list = await askJson(`https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&accept-language=en&q=${encodeURIComponent(ask)}${box}`);
       return Array.isArray(list) ? { features: list.map((x) => ({ geometry: { coordinates: [+x.lon, +x.lat] }, properties: { name: x.name, osm_key: x.category, osm_value: x.addresstype || x.type, country: (x.address || {}).country } })) } : null;
     }
+    /* Well-known places that the search does not know, or finds in another part of the world: Nandi Hills is also in Kenya */
+    const SIGHTS = { 'nandi hills': [13.3685, 77.6839], skandagiri: [13.4173, 77.6827], bandipur: [11.7036, 76.6413], bhangarh: [27.0955, 76.2878], 'bhangarh fort': [27.0955, 76.2878], chopta: [30.4849, 79.2],
+      tungnath: [30.4888, 79.2153], 'bir billing': [32.0445, 76.7255], pangong: [33.9077, 78.4573], 'pangong tso': [33.9077, 78.4573], 'pangong lake': [33.9077, 78.4573] };
     async function searchPlace(text, beside) {
+      const sight = SIGHTS[sameName(text.replace(/,\s*india\s*$/i, ''))];
+      if (sight && (!beside || haversineKm(beside.lat, beside.lon, sight[0], sight[1]) < 1500)) return { name: plainName(text.split(',')[0]), country: 'India', lat: sight[0], lon: sight[1], extra: true };
       const near = beside ? `&lat=${beside.lat.toFixed(2)}&lon=${beside.lon.toFixed(2)}` : '', first = text.split(',')[0], short = first.replace(/\s+(?:valley|lake|city|town|village|hills?|islands?|region|base camp|camp|top|peak|pass)$/i, '');
       let answered = false, spare = null; // spare: a town under another name, used when nothing else fits
       for (const ask of short !== first ? [text, short] : [text]) {
@@ -9069,14 +9375,16 @@
             const spot = p.osm_key === 'place' || p.osm_key === 'boundary', lived = spot && /^(?:city|town|village|municipality|island|suburb|state|county|region|district|city_district)$/.test(p.osm_value || '');
             const nature = /^(?:natural|mountain_pass|tourism|leisure|water|historic|railway|aeroway)$/.test(p.osm_key || '') && !/^(?:hotel|guest_house|hostel|motel|apartment|camp_site|camp_pitch|information)$/.test(p.osm_value || '');
             // The same words first; another name only for a town, which may be listed under its newer name
-            const off = exact ? (spot || nature ? 0 : 1500) : part ? (spot || nature ? 300 : NaN) : lived && !i ? 1500 : NaN;
+            const off = exact ? (spot || nature ? 0 : 1500) : part ? (spot || nature ? 300 : NaN) : lived && !i ? 1500 : NaN, minor = !lived && !nature;
             const away = beside ? haversineKm(beside.lat, beside.lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) : 0;
-            if (!exact && !part) { if (Number.isFinite(off) && !spare && ask === text && away < 1000) spare = f; } else if (Number.isFinite(off)) found.push([off + i * 400 + away, f, off]);
+            if (!exact && !part) { if (Number.isFinite(off) && !spare && ask === text && away < 1000) spare = f; } else if (Number.isFinite(off)) found.push([off + i * 400 + away, f, off, minor && away > 1000, !i && exact && !minor]);
           });
           if (found.some((x) => !x[2])) break;
         }
         if (!found.length && (ask === text && short !== first || !spare)) continue;
-        const f = found.length ? found.sort((a, b) => a[0] - b[0])[0][1] : spare, land = f.properties.country || '';
+        // Keylong is "Keylang" on the map today: a town nearby is meant, not a farm of the same name in another part of the world
+        // And Mount Fuji is the mountain, not a restaurant around the corner
+        const closest = found.sort((a, b) => a[0] - b[0])[0], best = closest && closest[2] === 1500 && found.find((x) => x[4]) || closest, f = best && !(best[3] && spare) ? best[1] : spare, land = f.properties.country || '';
         return { name: plainName(first), country: plainName(COUNTRY_SHORT[land] || land) || 'International', lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], extra: true };
       }
       return undefined;
@@ -9571,14 +9879,18 @@
       if (!tripBox.open) tripBox.showModal();
       if (paste) $('tripStops').focus(); else if (!tripFile) focusRow(tripRows.findIndex((r) => !r.text.trim()));
     }
-    if (tripBox && tripBox.showModal) {
-      const openTrip = (paste) => {
-        if (state.exporting) return;
+    /* Ready for a typed trip: a new one begins empty */
+    function freshTrip() {
         if (state.isSample) clearTrips();
         tripIsEdit = false;
         if (!$('tripStart').value) { const d = new Date(); $('tripStart').value = new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
         // A new trip begins empty; one that was not finished is still there
         if (tripFile || state.source === 'typed') { tripFile = ''; tripRows = []; $('tripStops').value = ''; $('tripNights').value = '1'; }
+    }
+    if (tripBox && tripBox.showModal) {
+      const openTrip = (paste) => {
+        if (state.exporting) return;
+        freshTrip();
         showTripBox('', paste);
       };
       document.querySelectorAll('[data-open-trip]').forEach((b) => b.addEventListener('click', () => openTrip(false)));
@@ -9935,6 +10247,123 @@
       trailBox.addEventListener('close', () => { trailJob++; });
       trailBox.addEventListener('click', (e) => { if (e.target === trailBox) trailBox.close(); });
     } else document.querySelectorAll('[data-open-trail]').forEach((b) => { b.hidden = true; });
+
+    /* =========================================================================
+       17AB. CHECK A FLIGHT OR TRAIN
+       One box for a flight number, or for an Indian train's number, name or two cities. It uses the same lists as the
+       rows of a typed trip. Neither list knows delays, so a link opens a website that does.
+    ========================================================================= */
+    const rideBox = $('rideDialog'), RIDE_HELP = 'Type a flight number, such as AI 302. For an Indian train, type its number, its name, or two cities, such as Delhi to Mumbai.';
+    let rideJob = 0, rideFound = null; // what "Use it in a trip" puts in the trip
+    /* "AI 302", and also "Air India 302" */
+    function askedFlight(text) {
+      const m = /^(\D+?)[\s-]*(\d{1,4})$/.exec(text), air = m && Object.keys(AIRLINES).find((k) => sameName(AIRLINES[k]) === sameName(m[1]));
+      return flightCode(text) || (air ? flightCode(air + m[2]) : '');
+    }
+    /* Trains that start in one city and end in the other, or whose name has all the words */
+    function askedTrains(text) {
+      const { trains } = readTrains(), codes = [...trains.keys()], pair = text.split(/\s+(?:to|-|–|—)\s+|\s*(?:→|->)\s*/i).map((t) => t.trim()).filter(Boolean);
+      if (pair.length === 2) {
+        const at = (s, t) => !!s && (sameName(s.name) === sameName(t) || Number.isFinite(s.lat) && isCity(t, s, 45) || sameName(s.text.split(',')[0]) === sameName(t));
+        return codes.map(findTrain).filter((t) => at(t.from, pair[0]) && at(t.to, pair[1])).sort((a, b) => a.dep < b.dep ? -1 : 1);
+      }
+      const words = sameName(text).split(' ').filter((w) => w && !/^(?:express|exp|train)$/.test(w));
+      return words.join('').length < 3 ? [] : codes.map(findTrain).filter((t) => { const own = ` ${sameName(`${t.name} ${t.line}`)}`; return words.every((w) => own.includes(` ${w}`)); });
+    }
+    function rideShow(status, live) {
+      $('rideStatus').textContent = status;
+      $('rideStatus').hidden = !status;
+      $('ridePicked').hidden = $('rideList').hidden = true;
+      $('rideLive').hidden = !live;
+      if (live) $('rideLive').href = live;
+      rideFound = null;
+    }
+    const TRAIN_LIVE = 'https://enquiry.indianrail.gov.in/mntes/';
+    function rideTell(title, ends, note, live, found) {
+      rideShow('', live);
+      $('ridePicked').hidden = false;
+      $('rideTitle').textContent = title;
+      $('rideEnds').textContent = ends;
+      $('rideEnds').hidden = !ends;
+      $('rideNote').textContent = note;
+      $('btnRideUse').hidden = !found;
+      $('btnRideOther').hidden = $('rideList').children.length < 2;
+      rideFound = found;
+    }
+    function showTrain(t) {
+      const ends = t.from && t.to, times = t.dep ? `${t.dep} → ${t.arr}${t.days ? ` +${t.days}` : ''}` : '';
+      rideTell(`${t.code} ${t.name}`, ends ? `${t.from.name} → ${t.to.name}${times ? ` · ${times}` : ''}` : '',
+        !ends ? 'The list has only the name of this train.' : times ? 'Timetables change, so check this with your ticket.' : 'The times are not in the list. Type them from your ticket.',
+        TRAIN_LIVE, ends ? { how: 'train', from: t.from, to: t.to, no: t.code } : null);
+    }
+    const ridesCounted = () => rideShow(`${$('rideList').children.length} trains found. Choose one.`);
+    async function checkRide() {
+      const text = $('rideAsk').value.replace(/\s+/g, ' ').trim(), job = ++rideJob, no = trainNo(text), fly = no ? '' : askedFlight(text);
+      $('rideList').replaceChildren();
+      if (!text) { rideShow(RIDE_HELP); $('rideAsk').focus(); return; }
+      if (fly) {
+        rideShow('Looking for this flight...');
+        const r = await findFlight(fly), live = `https://www.flightradar24.com/data/flights/${fly.toLowerCase()}`;
+        if (job !== rideJob) return;
+        if (!r) { rideShow(r === false ? 'No route was found for this flight. Check its number.' : 'The flight list did not answer. Try again in a moment.', live); return; }
+        rideTell(rideName('plane', fly, r.line) || fly, `${r.from.name} → ${r.to.name}`, 'Routes change, so check this with your ticket.', live, { how: 'plane', from: r.from, to: r.to, no: fly, route: r });
+        return;
+      }
+      if (no) {
+        const t = findTrain(no);
+        if (t) showTrain(t); else rideShow('This train is not in the saved list of Indian trains.', TRAIN_LIVE);
+        return;
+      }
+      if (/^\d+$/.test(text)) { rideShow('A train number has 5 digits. A flight number starts with the letters of its airline, such as AI 302.'); return; }
+      const found = askedTrains(text);
+      if (!found.length) { rideShow('No train was found. Only the first and last stations of Indian trains are in the list, and flights are found by their number.'); return; }
+      $('rideList').replaceChildren(...found.map((t) => {
+        const b = document.createElement('button'), name = document.createElement('strong'), more = document.createElement('span');
+        b.type = 'button';
+        b.className = 'trail-row';
+        b.dir = 'auto';
+        b.setAttribute('data-no-tr', '');
+        name.textContent = `${t.code} ${t.name}`;
+        more.textContent = t.from && t.to ? `${t.from.name} → ${t.to.name}${t.dep ? ` · ${t.dep} → ${t.arr}${t.days ? ` +${t.days}` : ''}` : ''}` : '';
+        b.append(name, more);
+        b.addEventListener('click', () => { showTrain(t); $(rideFound ? 'btnRideUse' : 'btnRideOther').focus(); });
+        return b;
+      }));
+      if (found.length === 1) { showTrain(found[0]); return; }
+      ridesCounted();
+      $('rideList').hidden = false;
+      $('rideList').scrollTop = 0;
+    }
+    /* Into the typed trip: after the stops that are already there, or as its first two stops */
+    function useRide() {
+      const f = rideFound;
+      if (!f) return;
+      rideBox.close();
+      freshTrip();
+      const rows = rowsFilled(), last = rows[rows.length - 1], next = newRow(f.to.text, f.how, undefined, { no: f.no, line: f.route && f.route.line || '' });
+      if (f.route) next.flight = { code: f.no, route: f.route };
+      if (!rows.length) $('tripMode').value = f.how;
+      if (!last || !isCity(last.text, f.from, f.how === 'plane' ? 120 : 45)) rows.push(newRow(f.from.text, rows.length && /^(?:plane|train)$/.test($('tripMode').value) ? 'car' : ''));
+      rows.push(next);
+      if (rows.length <= MAX_STOPS) tripRows = rows;
+      showTripBox('');
+      $('tripStatus').textContent = rows.length <= MAX_STOPS ? 'Check the stops, then make your video.' : `${MAX_STOPS} places at most, please.`;
+    }
+    if (rideBox && rideBox.showModal) {
+      document.querySelectorAll('[data-open-ride]').forEach((b) => b.addEventListener('click', () => {
+        if (state.exporting) return;
+        if (!rideFound && $('rideList').hidden) rideShow(RIDE_HELP);
+        rideBox.showModal();
+        $('rideAsk').focus();
+      }));
+      rideShow(RIDE_HELP);
+      $('rideForm').addEventListener('submit', (e) => { e.preventDefault(); checkRide(); });
+      $('btnRideUse').addEventListener('click', useRide);
+      $('btnRideOther').addEventListener('click', () => { ridesCounted(); $('rideList').hidden = false; });
+      $('btnRideClose').addEventListener('click', () => rideBox.close());
+      rideBox.addEventListener('close', () => { rideJob++; if (!rideFound && $('rideList').hidden) rideShow(RIDE_HELP); });
+      rideBox.addEventListener('click', (e) => { if (e.target === rideBox) rideBox.close(); });
+    } else document.querySelectorAll('[data-open-ride]').forEach((b) => { b.hidden = true; });
 
     /* =========================================================================
        17B. ITINERARY FILES
@@ -10595,7 +11024,7 @@
     const ONE_DATE = new RegExp(`\\b(?:(${MONTH_RE}) (\\d{1,2})(?!\\d)(?:, (\\d{4}))?|(\\d{1,2}) (${MONTH_RE})(?:,? (\\d{4}))?|(${MONTH_RE})(?: (\\d{4}))?)\\b`, 'gi');
     /* Texts with a number or a name in them: how to find them, their English form, and which parts are translated too */
     const LINES = [
-      [/^Night (\d+)$/, 'Night $1'], [/^(\d+) trails found\. Choose one\.$/, '$1 trails found. Choose one.'], [/^Only (.+) of its (.+) can be used: the rest has gaps or side paths\.$/, 'Only $1 of its $2 can be used: the rest has gaps or side paths.', [1, 2]],
+      [/^Night (\d+)$/, 'Night $1'], [/^(\d+) trails found\. Choose one\.$/, '$1 trails found. Choose one.'], [/^(\d+) trains found\. Choose one\.$/, '$1 trains found. Choose one.'], [/^Only (.+) of its (.+) can be used: the rest has gaps or side paths\.$/, 'Only $1 of its $2 can be used: the rest has gaps or side paths.', [1, 2]],
       [/^Coordinates are rounded to about (.+)$/, 'Coordinates are rounded to about $1', [1]], [/^stayed (.+)$/, 'stayed $1', [1]], [/^Page (\d+) of (\d+)$/, 'Page $1 of $2'], [/^climbed (.+)$/, 'climbed $1', [1]], [/^arrived (.+)$/, 'arrived $1', [1]],
       [/^plus (.+?) around (.+)$/, 'plus $1 around $2', [1]], [/^(\d+) more stops?$/, '$1 more stops'], [/^Travel to (.+)$/, 'Travel to $1'], [/^Onward from (.+)$/, 'Onward from $1'], [/^Trip to (.+)$/, 'Trip to $1'],
       [/^by (.+)$/i, 'by $1'], [/^Day (\d+)$/i, 'Day $1'], [/^Train (\d+)$/, 'Train $1'], [/^Bus (\d+)$/, 'Bus $1'],
@@ -10785,15 +11214,9 @@
       g.fillRect(mx, my, mw, mh);
 
       // Tiles about twice their usual size, so the names on the map can still be read on paper
-      const refused = await tileMgr.isRefused(), z = Math.max(1, Math.min(16, Math.round(zoom - 1))), n = 1 << z, size = world / n, jobs = [], done = [];
-      if (!refused) for (let ty = Math.max(0, Math.floor((my - oy) / size)); ty < n && ty * size + oy < my + mh; ty++) for (let tx = Math.floor((mx - ox) / size); tx * size + ox < mx + mw; tx++) jobs.push([tx, ty]);
-      let missing = refused ? 1 : 0;
-      await Promise.race([Promise.all(Array.from({ length: 6 }, async () => {
-        while (jobs.length) {
-          const [tx, ty] = jobs.shift(), img = await tileMgr.loadTile(`https://tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png`);
-          if (img) done.push([img, tx, ty]); else missing++;
-        }
-      })), new Promise((r) => setTimeout(() => { missing += jobs.length ? 1 : 0; jobs.length = 0; r(); }, 20000))]);
+      const z = Math.max(1, Math.min(16, Math.round(zoom - 1))), n = 1 << z, size = world / n, jobs = [];
+      for (let ty = Math.max(0, Math.floor((my - oy) / size)); ty < n && ty * size + oy < my + mh; ty++) for (let tx = Math.floor((mx - ox) / size); tx * size + ox < mx + mw; tx++) jobs.push([tx, ty]);
+      const { done, missing, src } = await tileMgr.loadSheet(jobs, z);
       if (missing) { // built-in coastlines stand in wherever the map could not load
         g.save();
         for (let wrap = -1; wrap <= 2; wrap++) {
@@ -10893,7 +11316,7 @@
       g.textAlign = 'left';
       write('ROVELOG', mx + 4.6 * u, 135.9 * u, 20 * u, 1.6, 700, K.ink);
       g.textAlign = 'right';
-      write('Map data © OpenStreetMap contributors', mx + mw, 135.9 * u, 50 * u, 1.35, 500, K.ink);
+      write(src === 'ofm' ? mapCredit(src) : 'Map data © OpenStreetMap contributors', mx + mw, 135.9 * u, 50 * u, 1.35, 500, K.ink);
       return { canvas: c, missing };
     }
     /* A PDF of one A4 page that is one picture */
@@ -17403,7 +17826,7 @@ Jhalawar City	Jhalawar, India
 "are kept in this browser, on this device. Typed trips are kept as soon as you make them, and travel files only when you press “Save trip”. You can delete each one in My trips. Your own song is only used on this device and is not kept.",
 "Some things do come from other services. Like any website, they can see your internet address (IP), and:",
 "Maps",
-"(OpenStreetMap) and",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) and",
 "heights",
 "(open terrain tiles on Amazon): which map squares are loaded, so roughly the areas you travelled in.",
 "Typed trips",
@@ -17854,6 +18277,29 @@ Jhalawar City	Jhalawar, India
 "Timetables change, so check this with your ticket.",
 "The times are not in the list. Type them from your ticket.",
 "Trains: Trains at a Glance 2026, Indian Railways",
+"Check a flight or train",
+"Type its number to see the route",
+"Flight or train number, train name, or two cities",
+"Check",
+"Use it in a trip",
+"Other trains",
+"See times and live status",
+"A flight number goes to a free flight list (adsbdb).",
+"Trains are found inside this page.",
+"Live status opens another website.",
+"Type a flight number, such as AI 302. For an Indian train, type its number, its name, or two cities, such as Delhi to Mumbai.",
+"$1 trains found. Choose one.",
+"No route was found for this flight. Check its number.",
+"The flight list did not answer. Try again in a moment.",
+"The list has only the name of this train.",
+"This train is not in the saved list of Indian trains.",
+"A train number has 5 digits. A flight number starts with the letters of its airline, such as AI 302.",
+"No train was found. Only the first and last stations of Indian trains are in the list, and flights are found by their number.",
+"Type a trip",
+"Flight or train",
+"Itinerary",
+"Google Timeline or GPX",
+"Your files stay on this device.",
 "#months"
 ]</script>
 <script type="application/json" id="words-hi">[
@@ -18040,7 +18486,7 @@ Jhalawar City	Jhalawar, India
 "इसी डिवाइस के इस ब्राउज़र में रहती हैं। लिखी हुई यात्राएँ बनते ही रख ली जाती हैं, और यात्रा की फ़ाइलें सिर्फ़ “यात्रा सेव करें” दबाने पर। हर यात्रा को मेरी यात्राएँ में मिटा सकते हैं। आपका अपना गाना सिर्फ़ इसी डिवाइस पर इस्तेमाल होता है और रखा नहीं जाता।",
 "कुछ चीज़ें दूसरी सेवाओं से आती हैं। किसी भी वेबसाइट की तरह वे आपका इंटरनेट पता (IP) देख सकती हैं, और:",
 "नक्शे",
-"(OpenStreetMap) और",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) और",
 "ऊँचाई",
 "(Amazon पर खुला डेटा): नक्शे के कौन से टुकड़े लोड हुए, यानी मोटे तौर पर आप कहाँ घूमे।",
 "लिखी हुई यात्राएँ",
@@ -18490,7 +18936,30 @@ Jhalawar City	Jhalawar, India
 "सूची में इस ट्रेन का सिर्फ़ नाम है। शहर और समय ख़ुद लिखें।",
 "समय-सारणी बदलती रहती है, इसलिए अपने टिकट से मिला लें।",
 "समय सूची में नहीं है। अपने टिकट से देखकर लिखें।",
-"ट्रेनें: Trains at a Glance 2026, भारतीय रेल"
+"ट्रेनें: Trains at a Glance 2026, भारतीय रेल",
+"फ़्लाइट या ट्रेन देखें",
+"नंबर लिखें और रूट देखें",
+"फ़्लाइट या ट्रेन का नंबर, ट्रेन का नाम, या दो शहर",
+"देखें",
+"इसे यात्रा में जोड़ें",
+"दूसरी ट्रेनें",
+"समय और लाइव स्थिति देखें",
+"फ़्लाइट नंबर एक मुफ़्त फ़्लाइट सूची (adsbdb) को भेजा जाता है।",
+"ट्रेनें इसी पेज के अंदर ढूँढी जाती हैं।",
+"लाइव स्थिति दूसरी वेबसाइट पर खुलती है।",
+"फ़्लाइट नंबर लिखें, जैसे AI 302। भारतीय ट्रेन के लिए उसका नंबर, नाम या दो शहर लिखें, जैसे Delhi to Mumbai।",
+"$1 ट्रेनें मिलीं। एक चुनें।",
+"इस फ़्लाइट का रूट नहीं मिला। नंबर जाँच लें।",
+"फ़्लाइट सूची से जवाब नहीं आया। थोड़ी देर में फिर कोशिश करें।",
+"सूची में इस ट्रेन का सिर्फ़ नाम है।",
+"यह ट्रेन भारतीय ट्रेनों की सहेजी हुई सूची में नहीं है।",
+"ट्रेन नंबर में 5 अंक होते हैं। फ़्लाइट नंबर एयरलाइन के अक्षरों से शुरू होता है, जैसे AI 302।",
+"कोई ट्रेन नहीं मिली। सूची में भारतीय ट्रेनों के सिर्फ़ पहले और आख़िरी स्टेशन हैं, और फ़्लाइट उसके नंबर से मिलती है।",
+"यात्रा लिखें",
+"फ़्लाइट या ट्रेन",
+"यात्रा का प्लान",
+"Google Timeline या GPX",
+"आपकी फ़ाइलें इसी डिवाइस पर रहती हैं।"
 ]</script>
 <script type="application/json" id="words-bn">[
 "যেখানে যেখানে গেছেন, ফিরে দেখুন।",
@@ -18676,7 +19145,7 @@ Jhalawar City	Jhalawar, India
 "এই ডিভাইসের এই ব্রাউজারে থাকে। লেখা ট্রিপ তৈরি হওয়ামাত্র সেভ হয়, আর ট্রিপের ফাইল শুধু “ট্রিপ সেভ করুন” চাপলে। আমার ট্রিপ থেকে প্রতিটি মুছতে পারেন। আপনার নিজের গান শুধু এই ডিভাইসে ব্যবহার হয়, রাখা হয় না।",
 "কিছু জিনিস অন্য পরিষেবা থেকে আসে। যেকোনো ওয়েবসাইটের মতো তারা আপনার ইন্টারনেট ঠিকানা (IP) দেখতে পায়, এবং:",
 "ম্যাপ",
-"(OpenStreetMap) এবং",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) এবং",
 "উচ্চতা",
 "(Amazon-এ থাকা খোলা ভূমির তথ্য): ম্যাপের কোন কোন ঘর লোড হলো, অর্থাৎ মোটামুটি কোন এলাকায় ঘুরেছেন।",
 "লেখা ট্রিপ",
@@ -19126,7 +19595,30 @@ Jhalawar City	Jhalawar, India
 "তালিকায় এই ট্রেনের শুধু নাম আছে। শহর ও সময় নিজে লিখুন।",
 "সময়সূচি বদলায়, তাই আপনার টিকিটের সঙ্গে মিলিয়ে নিন।",
 "সময় তালিকায় নেই। আপনার টিকিট দেখে লিখুন।",
-"ট্রেন: Trains at a Glance 2026, ভারতীয় রেল"
+"ট্রেন: Trains at a Glance 2026, ভারতীয় রেল",
+"ফ্লাইট বা ট্রেন দেখুন",
+"নম্বর লিখে রুট দেখুন",
+"ফ্লাইট বা ট্রেনের নম্বর, ট্রেনের নাম, অথবা দুটি শহর",
+"দেখুন",
+"ভ্রমণে যোগ করুন",
+"অন্য ট্রেন",
+"সময় ও লাইভ অবস্থা দেখুন",
+"ফ্লাইট নম্বর একটি বিনামূল্যের ফ্লাইট তালিকায় (adsbdb) যায়।",
+"ট্রেন এই পেজের ভেতরেই খোঁজা হয়।",
+"লাইভ অবস্থা অন্য ওয়েবসাইটে খোলে।",
+"ফ্লাইট নম্বর লিখুন, যেমন AI 302। ভারতীয় ট্রেনের জন্য তার নম্বর, নাম বা দুটি শহর লিখুন, যেমন Delhi to Mumbai।",
+"$1টি ট্রেন পাওয়া গেছে। একটি বেছে নিন।",
+"এই ফ্লাইটের রুট পাওয়া যায়নি। নম্বরটি মিলিয়ে দেখুন।",
+"ফ্লাইট তালিকা সাড়া দেয়নি। একটু পরে আবার চেষ্টা করুন।",
+"তালিকায় এই ট্রেনের শুধু নাম আছে।",
+"এই ট্রেনটি ভারতীয় ট্রেনের সংরক্ষিত তালিকায় নেই।",
+"ট্রেন নম্বরে ৫টি সংখ্যা থাকে। ফ্লাইট নম্বর এয়ারলাইনের অক্ষর দিয়ে শুরু হয়, যেমন AI 302।",
+"কোনো ট্রেন পাওয়া যায়নি। তালিকায় ভারতীয় ট্রেনের শুধু প্রথম ও শেষ স্টেশন আছে, আর ফ্লাইট তার নম্বর দিয়ে খোঁজা হয়।",
+"ট্রিপ লিখুন",
+"ফ্লাইট বা ট্রেন",
+"ভ্রমণসূচি",
+"Google Timeline বা GPX",
+"আপনার ফাইল এই ডিভাইসেই থাকে।"
 ]</script>
 <script type="application/json" id="words-mr">[
 "तुम्ही कुठे कुठे गेलात, ते पुन्हा पाहा.",
@@ -19312,7 +19804,7 @@ Jhalawar City	Jhalawar, India
 "याच डिव्हाइसवर, याच ब्राउझरमध्ये राहतात. लिहिलेल्या सहली बनवताच सेव्ह होतात, आणि सहलीच्या फाइल फक्त “सहल सेव्ह करा” दाबल्यावर. माझ्या सहली मधून प्रत्येक सहल हटवता येते. तुमचे स्वतःचे गाणे फक्त या डिव्हाइसवर वापरले जाते, ठेवले जात नाही.",
 "काही गोष्टी इतर सेवांकडून येतात. कोणत्याही वेबसाइटप्रमाणे त्यांना तुमचा इंटरनेट पत्ता (IP) दिसतो, आणि:",
 "नकाशे",
-"(OpenStreetMap) आणि",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) आणि",
 "उंची",
 "(Amazon वरील खुली भूभाग माहिती): नकाशाचे कोणते चौकोन लोड झाले, म्हणजे साधारण कोणत्या भागात फिरलात.",
 "लिहिलेल्या सहली",
@@ -19762,7 +20254,30 @@ Jhalawar City	Jhalawar, India
 "यादीत या ट्रेनचे फक्त नाव आहे. शहरे आणि वेळा स्वतः लिहा.",
 "वेळापत्रक बदलते, म्हणून तुमच्या तिकिटाशी पडताळून पाहा.",
 "वेळा यादीत नाहीत. तुमच्या तिकिटावरून लिहा.",
-"ट्रेन: Trains at a Glance 2026, भारतीय रेल्वे"
+"ट्रेन: Trains at a Glance 2026, भारतीय रेल्वे",
+"फ्लाइट किंवा ट्रेन पाहा",
+"नंबर टाका आणि मार्ग पाहा",
+"फ्लाइट किंवा ट्रेनचा नंबर, ट्रेनचे नाव, किंवा दोन शहरे",
+"पाहा",
+"प्रवासात वापरा",
+"इतर ट्रेन",
+"वेळा आणि लाइव्ह स्थिती पाहा",
+"फ्लाइट नंबर एका मोफत फ्लाइट यादीकडे (adsbdb) जातो.",
+"ट्रेन याच पेजमध्ये शोधल्या जातात.",
+"लाइव्ह स्थिती दुसऱ्या वेबसाइटवर उघडते.",
+"फ्लाइट नंबर टाका, जसे AI 302. भारतीय ट्रेनसाठी तिचा नंबर, नाव किंवा दोन शहरे टाका, जसे Delhi to Mumbai.",
+"$1 ट्रेन सापडल्या. एक निवडा.",
+"या फ्लाइटचा मार्ग सापडला नाही. नंबर तपासा.",
+"फ्लाइट यादीकडून उत्तर आले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+"यादीत या ट्रेनचे फक्त नाव आहे.",
+"ही ट्रेन भारतीय ट्रेनच्या जतन केलेल्या यादीत नाही.",
+"ट्रेन नंबरमध्ये 5 अंक असतात. फ्लाइट नंबर एअरलाइनच्या अक्षरांनी सुरू होतो, जसे AI 302.",
+"एकही ट्रेन सापडली नाही. यादीत भारतीय ट्रेनची फक्त पहिली आणि शेवटची स्टेशने आहेत, आणि फ्लाइट तिच्या नंबरने शोधली जाते.",
+"सहल लिहा",
+"फ्लाइट किंवा ट्रेन",
+"सहलीचा आराखडा",
+"Google Timeline किंवा GPX",
+"तुमच्या फाइल याच डिव्हाइसवर राहतात."
 ]</script>
 <script type="application/json" id="words-te">[
 "మీరు వెళ్లిన ప్రతి చోటును మళ్లీ చూడండి.",
@@ -19948,7 +20463,7 @@ Jhalawar City	Jhalawar, India
 "ఈ పరికరంలోని ఈ బ్రౌజర్‌లో ఉంటాయి. టైప్ చేసిన ట్రిప్‌లు తయారైన వెంటనే సేవ్ అవుతాయి, ట్రిప్ ఫైళ్లు మాత్రం మీరు “ట్రిప్ సేవ్ చేయండి” నొక్కినప్పుడే. నా ట్రిప్‌లు నుంచి ఒక్కోదాన్ని తొలగించవచ్చు. మీ సొంత పాట ఈ పరికరంలోనే వాడబడుతుంది, దాచబడదు.",
 "కొన్ని ఇతర సేవల నుంచి వస్తాయి. ఏ వెబ్‌సైట్ లాగానే, అవి మీ ఇంటర్నెట్ చిరునామా (IP) చూడగలవు, ఇంకా:",
 "మ్యాప్‌లు",
-"(OpenStreetMap),",
+"(OpenStreetMap, OpenFreeMap, jsDelivr),",
 "ఎత్తు",
 "(Amazon లోని ఓపెన్ భూభాగ డేటా): ఏ మ్యాప్ చతురస్రాలు లోడ్ అయ్యాయో, అంటే సుమారుగా మీరు తిరిగిన ప్రాంతాలు.",
 "టైప్ చేసిన ట్రిప్‌లు",
@@ -20398,7 +20913,30 @@ Jhalawar City	Jhalawar, India
 "జాబితాలో ఈ రైలు పేరు మాత్రమే ఉంది. నగరాలు, సమయాలను మీరే టైప్ చేయండి.",
 "టైమ్‌టేబుల్ మారుతుంటుంది, కాబట్టి మీ టికెట్‌తో సరిచూసుకోండి.",
 "సమయాలు జాబితాలో లేవు. మీ టికెట్ చూసి టైప్ చేయండి.",
-"రైళ్లు: Trains at a Glance 2026, భారతీయ రైల్వే"
+"రైళ్లు: Trains at a Glance 2026, భారతీయ రైల్వే",
+"ఫ్లైట్ లేదా రైలు చూడండి",
+"నంబర్ టైప్ చేసి మార్గం చూడండి",
+"ఫ్లైట్ లేదా రైలు నంబర్, రైలు పేరు, లేదా రెండు నగరాలు",
+"చూడండి",
+"ప్రయాణంలో వాడండి",
+"ఇతర రైళ్లు",
+"సమయాలు, లైవ్ స్థితి చూడండి",
+"ఫ్లైట్ నంబర్ ఒక ఉచిత ఫ్లైట్ జాబితాకు (adsbdb) వెళ్తుంది.",
+"రైళ్లను ఈ పేజీలోనే వెతుకుతాం.",
+"లైవ్ స్థితి మరో వెబ్‌సైట్‌లో తెరుచుకుంటుంది.",
+"AI 302 లాంటి ఫ్లైట్ నంబర్ టైప్ చేయండి. భారతీయ రైలుకు దాని నంబర్, పేరు, లేదా Delhi to Mumbai లాగా రెండు నగరాలు టైప్ చేయండి.",
+"$1 రైళ్లు దొరికాయి. ఒకటి ఎంచుకోండి.",
+"ఈ ఫ్లైట్‌కు మార్గం దొరకలేదు. నంబర్ సరిచూడండి.",
+"ఫ్లైట్ జాబితా స్పందించలేదు. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+"జాబితాలో ఈ రైలు పేరు మాత్రమే ఉంది.",
+"ఈ రైలు సేవ్ చేసిన భారతీయ రైళ్ల జాబితాలో లేదు.",
+"రైలు నంబర్‌లో 5 అంకెలు ఉంటాయి. ఫ్లైట్ నంబర్ ఎయిర్‌లైన్ అక్షరాలతో మొదలవుతుంది, ఉదాహరణకు AI 302.",
+"రైలు ఏదీ దొరకలేదు. జాబితాలో భారతీయ రైళ్ల మొదటి, చివరి స్టేషన్లు మాత్రమే ఉన్నాయి; ఫ్లైట్లు వాటి నంబర్‌తోనే దొరుకుతాయి.",
+"ట్రిప్ టైప్ చేయండి",
+"ఫ్లైట్ లేదా రైలు",
+"ప్రయాణ ప్రణాళిక",
+"Google Timeline లేదా GPX",
+"మీ ఫైళ్లు ఈ పరికరంలోనే ఉంటాయి."
 ]</script>
 <script type="application/json" id="words-ta">[
 "நீங்கள் சென்ற இடங்களை மீண்டும் பாருங்கள்.",
@@ -20584,7 +21122,7 @@ Jhalawar City	Jhalawar, India
 "இந்தச் சாதனத்தின் இந்த உலாவியில் இருக்கும். எழுதிய பயணங்கள் உருவாக்கியதும் சேமிக்கப்படும், பயணக் கோப்புகள் நீங்கள் “பயணத்தைச் சேமி” அழுத்தினால் மட்டுமே. என் பயணங்கள் பகுதியில் ஒவ்வொன்றையும் நீக்கலாம். உங்கள் சொந்தப் பாடல் இந்தச் சாதனத்தில் மட்டுமே பயன்படும், சேமித்து வைக்கப்படாது.",
 "சில விஷயங்கள் பிற சேவைகளிலிருந்து வருகின்றன. எந்த இணையதளத்தையும் போல, அவை உங்கள் இணைய முகவரியை (IP) பார்க்க முடியும், மேலும்:",
 "வரைபடங்கள்",
-"(OpenStreetMap) மற்றும்",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) மற்றும்",
 "உயரம்",
 "(Amazon-இல் உள்ள திறந்த நிலப்பரப்புத் தரவு): எந்த வரைபடச் சதுரங்கள் ஏற்றப்பட்டன, அதாவது தோராயமாக நீங்கள் பயணித்த பகுதிகள்.",
 "எழுதிய பயணங்கள்",
@@ -21034,7 +21572,30 @@ Jhalawar City	Jhalawar, India
 "பட்டியலில் இந்த ரயிலின் பெயர் மட்டுமே உள்ளது. நகரங்களையும் நேரங்களையும் நீங்களே எழுதுங்கள்.",
 "கால அட்டவணை மாறும், எனவே உங்கள் டிக்கெட்டுடன் சரிபாருங்கள்.",
 "நேரங்கள் பட்டியலில் இல்லை. உங்கள் டிக்கெட்டைப் பார்த்து எழுதுங்கள்.",
-"ரயில்கள்: Trains at a Glance 2026, இந்திய ரயில்வே"
+"ரயில்கள்: Trains at a Glance 2026, இந்திய ரயில்வே",
+"விமானம் அல்லது ரயிலைப் பார்க்கவும்",
+"எண்ணை உள்ளிட்டு வழியைப் பார்க்கவும்",
+"விமானம் அல்லது ரயில் எண், ரயில் பெயர், அல்லது இரண்டு நகரங்கள்",
+"பார்க்கவும்",
+"பயணத்தில் பயன்படுத்தவும்",
+"மற்ற ரயில்கள்",
+"நேரங்களையும் நேரடி நிலையையும் பார்க்கவும்",
+"விமான எண் ஓர் இலவச விமானப் பட்டியலுக்கு (adsbdb) செல்கிறது.",
+"ரயில்கள் இந்தப் பக்கத்திற்குள்ளேயே தேடப்படுகின்றன.",
+"நேரடி நிலை வேறொரு வலைத்தளத்தில் திறக்கும்.",
+"AI 302 போன்ற விமான எண்ணை உள்ளிடவும். இந்திய ரயிலுக்கு அதன் எண், பெயர், அல்லது Delhi to Mumbai போல இரண்டு நகரங்களை உள்ளிடவும்.",
+"$1 ரயில்கள் கிடைத்தன. ஒன்றைத் தேர்ந்தெடுக்கவும்.",
+"இந்த விமானத்தின் வழி கிடைக்கவில்லை. எண்ணைச் சரிபார்க்கவும்.",
+"விமானப் பட்டியல் பதிலளிக்கவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.",
+"பட்டியலில் இந்த ரயிலின் பெயர் மட்டுமே உள்ளது.",
+"இந்த ரயில் சேமித்த இந்திய ரயில்களின் பட்டியலில் இல்லை.",
+"ரயில் எண்ணில் 5 இலக்கங்கள் இருக்கும். விமான எண் நிறுவனத்தின் எழுத்துகளுடன் தொடங்கும், எடுத்துக்காட்டாக AI 302.",
+"ரயில் எதுவும் கிடைக்கவில்லை. பட்டியலில் இந்திய ரயில்களின் முதல் மற்றும் கடைசி நிலையங்கள் மட்டுமே உள்ளன; விமானங்கள் அவற்றின் எண்ணால் தேடப்படும்.",
+"பயணத்தை எழுதவும்",
+"விமானம் அல்லது ரயில்",
+"பயணத் திட்டம்",
+"Google Timeline அல்லது GPX",
+"உங்கள் கோப்புகள் இந்தச் சாதனத்திலேயே இருக்கும்."
 ]</script>
 <script type="application/json" id="words-gu">[
 "તમે જ્યાં જ્યાં ગયા, તે ફરી જુઓ.",
@@ -21220,7 +21781,7 @@ Jhalawar City	Jhalawar, India
 "આ ડિવાઇસ પર આ બ્રાઉઝરમાં રહે છે. લખેલા પ્રવાસ બનતાં જ સેવ થાય છે, અને પ્રવાસની ફાઇલો ફક્ત “પ્રવાસ સેવ કરો” દબાવો ત્યારે. મારા પ્રવાસ માંથી દરેકને ડિલીટ કરી શકો છો. તમારું પોતાનું ગીત ફક્ત આ ડિવાઇસ પર વપરાય છે અને રાખવામાં આવતું નથી.",
 "કેટલીક વસ્તુઓ બીજી સેવાઓમાંથી આવે છે. કોઈપણ વેબસાઇટની જેમ તે તમારું ઇન્ટરનેટ સરનામું (IP) જોઈ શકે છે, અને:",
 "નકશા",
-"(OpenStreetMap) અને",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) અને",
 "ઊંચાઈ",
 "(Amazon પરની ખુલ્લી ભૂપ્રદેશ માહિતી): નકશાના કયા ચોરસ લોડ થયા, એટલે કે આશરે કયા વિસ્તારમાં ફર્યા.",
 "લખેલા પ્રવાસ",
@@ -21670,7 +22231,30 @@ Jhalawar City	Jhalawar, India
 "યાદીમાં આ ટ્રેનનું ફક્ત નામ છે. શહેરો અને સમય જાતે લખો.",
 "સમયપત્રક બદલાય છે, તેથી તમારી ટિકિટ સાથે સરખાવી લો.",
 "સમય યાદીમાં નથી. તમારી ટિકિટ જોઈને લખો.",
-"ટ્રેનો: Trains at a Glance 2026, ભારતીય રેલ"
+"ટ્રેનો: Trains at a Glance 2026, ભારતીય રેલ",
+"ફ્લાઇટ કે ટ્રેન જુઓ",
+"નંબર લખો અને રૂટ જુઓ",
+"ફ્લાઇટ કે ટ્રેનનો નંબર, ટ્રેનનું નામ, અથવા બે શહેરો",
+"જુઓ",
+"પ્રવાસમાં વાપરો",
+"બીજી ટ્રેનો",
+"સમય અને લાઇવ સ્થિતિ જુઓ",
+"ફ્લાઇટ નંબર એક મફત ફ્લાઇટ યાદી (adsbdb) પાસે જાય છે.",
+"ટ્રેનો આ પેજની અંદર જ શોધાય છે.",
+"લાઇવ સ્થિતિ બીજી વેબસાઇટ પર ખૂલે છે.",
+"ફ્લાઇટ નંબર લખો, જેમ કે AI 302. ભારતીય ટ્રેન માટે તેનો નંબર, નામ કે બે શહેરો લખો, જેમ કે Delhi to Mumbai.",
+"$1 ટ્રેનો મળી. એક પસંદ કરો.",
+"આ ફ્લાઇટનો રૂટ મળ્યો નહીં. નંબર ચકાસો.",
+"ફ્લાઇટ યાદી તરફથી જવાબ આવ્યો નહીં. થોડી વારમાં ફરી પ્રયત્ન કરો.",
+"યાદીમાં આ ટ્રેનનું ફક્ત નામ છે.",
+"આ ટ્રેન ભારતીય ટ્રેનોની સાચવેલી યાદીમાં નથી.",
+"ટ્રેન નંબરમાં 5 આંકડા હોય છે. ફ્લાઇટ નંબર એરલાઇનના અક્ષરોથી શરૂ થાય છે, જેમ કે AI 302.",
+"કોઈ ટ્રેન મળી નહીં. યાદીમાં ભારતીય ટ્રેનોનાં ફક્ત પહેલાં અને છેલ્લાં સ્ટેશન છે, અને ફ્લાઇટ તેના નંબરથી મળે છે.",
+"પ્રવાસ લખો",
+"ફ્લાઇટ કે ટ્રેન",
+"પ્રવાસ યોજના",
+"Google Timeline કે GPX",
+"તમારી ફાઇલો આ ડિવાઇસ પર જ રહે છે."
 ]</script>
 <script type="application/json" id="words-ur">[
 "آپ جہاں جہاں گئے، دوبارہ دیکھیں۔",
@@ -21856,7 +22440,7 @@ Jhalawar City	Jhalawar, India
 "اسی ڈیوائس کے اسی براؤزر میں رہتے ہیں۔ لکھے ہوئے سفر بنتے ہی محفوظ ہو جاتے ہیں، اور سفر کی فائلیں صرف تب جب آپ “سفر محفوظ کریں” دبائیں۔ آپ میرے سفر میں سے ہر ایک کو حذف کر سکتے ہیں۔ آپ کا اپنا گانا صرف اسی ڈیوائس پر استعمال ہوتا ہے اور رکھا نہیں جاتا۔",
 "کچھ چیزیں دوسری سروسز سے آتی ہیں۔ ہر ویب سائٹ کی طرح وہ آپ کا انٹرنیٹ پتہ (IP) دیکھ سکتی ہیں، اور:",
 "نقشے",
-"(OpenStreetMap) اور",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) اور",
 "بلندی",
 "(Amazon پر موجود زمین کا کھلا ڈیٹا): نقشے کے کون سے خانے لوڈ ہوئے، یعنی اندازاً آپ کن علاقوں میں گئے۔",
 "لکھے ہوئے سفر",
@@ -22306,7 +22890,30 @@ Jhalawar City	Jhalawar, India
 "فہرست میں اس ٹرین کا صرف نام ہے۔ شہر اور اوقات خود لکھیں۔",
 "ٹائم ٹیبل بدلتا رہتا ہے، اس لیے اپنے ٹکٹ سے ملا لیں۔",
 "اوقات فہرست میں نہیں ہیں۔ اپنے ٹکٹ سے دیکھ کر لکھیں۔",
-"ٹرینیں: Trains at a Glance 2026، بھارتی ریل"
+"ٹرینیں: Trains at a Glance 2026، بھارتی ریل",
+"فلائٹ یا ٹرین دیکھیں",
+"نمبر لکھیں اور راستہ دیکھیں",
+"فلائٹ یا ٹرین کا نمبر، ٹرین کا نام، یا دو شہر",
+"دیکھیں",
+"اسے سفر میں شامل کریں",
+"دوسری ٹرینیں",
+"اوقات اور لائیو صورتحال دیکھیں",
+"فلائٹ نمبر ایک مفت فلائٹ فہرست (adsbdb) کو جاتا ہے۔",
+"ٹرینیں اسی صفحے کے اندر ڈھونڈی جاتی ہیں۔",
+"لائیو صورتحال دوسری ویب سائٹ پر کھلتی ہے۔",
+"فلائٹ نمبر لکھیں، جیسے AI 302۔ بھارتی ٹرین کے لیے اس کا نمبر، نام یا دو شہر لکھیں، جیسے Delhi to Mumbai۔",
+"$1 ٹرینیں ملیں۔ ایک چنیں۔",
+"اس فلائٹ کا راستہ نہیں ملا۔ نمبر دوبارہ دیکھیں۔",
+"فلائٹ فہرست سے جواب نہیں آیا۔ تھوڑی دیر میں پھر کوشش کریں۔",
+"فہرست میں اس ٹرین کا صرف نام ہے۔",
+"یہ ٹرین بھارتی ٹرینوں کی محفوظ فہرست میں نہیں ہے۔",
+"ٹرین نمبر میں 5 ہندسے ہوتے ہیں۔ فلائٹ نمبر ایئرلائن کے حروف سے شروع ہوتا ہے، جیسے AI 302۔",
+"کوئی ٹرین نہیں ملی۔ فہرست میں بھارتی ٹرینوں کے صرف پہلے اور آخری اسٹیشن ہیں، اور فلائٹ اپنے نمبر سے ملتی ہے۔",
+"سفر لکھیں",
+"فلائٹ یا ٹرین",
+"سفر کا منصوبہ",
+"Google Timeline یا GPX",
+"آپ کی فائلیں اسی ڈیوائس پر رہتی ہیں۔"
 ]</script>
 <script type="application/json" id="words-kn">[
 "ನೀವು ಹೋದ ಜಾಗಗಳನ್ನು ಮತ್ತೆ ನೋಡಿ.",
@@ -22492,7 +23099,7 @@ Jhalawar City	Jhalawar, India
 "ಈ ಸಾಧನದ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಇರುತ್ತವೆ. ಟೈಪ್ ಮಾಡಿದ ಪ್ರವಾಸಗಳು ಮಾಡಿದ ತಕ್ಷಣ ಉಳಿಯುತ್ತವೆ, ಪ್ರವಾಸದ ಫೈಲ್‌ಗಳು ನೀವು “ಪ್ರವಾಸ ಉಳಿಸಿ” ಒತ್ತಿದಾಗ ಮಾತ್ರ. ನನ್ನ ಪ್ರವಾಸಗಳು ವಿಭಾಗದಲ್ಲಿ ಪ್ರತಿಯೊಂದನ್ನೂ ಅಳಿಸಬಹುದು. ನಿಮ್ಮ ಸ್ವಂತ ಹಾಡನ್ನು ಈ ಸಾಧನದಲ್ಲಿ ಮಾತ್ರ ಬಳಸಲಾಗುತ್ತದೆ, ಇಟ್ಟುಕೊಳ್ಳುವುದಿಲ್ಲ.",
 "ಕೆಲವು ಸಂಗತಿಗಳು ಬೇರೆ ಸೇವೆಗಳಿಂದ ಬರುತ್ತವೆ. ಯಾವುದೇ ವೆಬ್‌ಸೈಟ್‌ನಂತೆ ಅವು ನಿಮ್ಮ ಇಂಟರ್ನೆಟ್ ವಿಳಾಸ (IP) ನೋಡಬಹುದು, ಮತ್ತು:",
 "ನಕ್ಷೆಗಳು",
-"(OpenStreetMap) ಮತ್ತು",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) ಮತ್ತು",
 "ಎತ್ತರ",
 "(Amazon ನಲ್ಲಿರುವ ಮುಕ್ತ ಭೂಪ್ರದೇಶ ಮಾಹಿತಿ): ನಕ್ಷೆಯ ಯಾವ ಚೌಕಗಳು ಲೋಡ್ ಆದವು, ಅಂದರೆ ಸುಮಾರಾಗಿ ನೀವು ಪ್ರಯಾಣಿಸಿದ ಪ್ರದೇಶಗಳು.",
 "ಟೈಪ್ ಮಾಡಿದ ಪ್ರವಾಸಗಳು",
@@ -22942,7 +23549,30 @@ Jhalawar City	Jhalawar, India
 "ಪಟ್ಟಿಯಲ್ಲಿ ಈ ರೈಲಿನ ಹೆಸರು ಮಾತ್ರ ಇದೆ. ನಗರಗಳು ಮತ್ತು ಸಮಯಗಳನ್ನು ನೀವೇ ಬರೆಯಿರಿ.",
 "ವೇಳಾಪಟ್ಟಿ ಬದಲಾಗುತ್ತದೆ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಟಿಕೆಟ್ ಜೊತೆ ಹೋಲಿಸಿ ನೋಡಿ.",
 "ಸಮಯಗಳು ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ನಿಮ್ಮ ಟಿಕೆಟ್ ನೋಡಿ ಬರೆಯಿರಿ.",
-"ರೈಲುಗಳು: Trains at a Glance 2026, ಭಾರತೀಯ ರೈಲ್ವೆ"
+"ರೈಲುಗಳು: Trains at a Glance 2026, ಭಾರತೀಯ ರೈಲ್ವೆ",
+"ವಿಮಾನ ಅಥವಾ ರೈಲು ನೋಡಿ",
+"ಸಂಖ್ಯೆ ಬರೆದು ಮಾರ್ಗ ನೋಡಿ",
+"ವಿಮಾನ ಅಥವಾ ರೈಲು ಸಂಖ್ಯೆ, ರೈಲಿನ ಹೆಸರು, ಅಥವಾ ಎರಡು ನಗರಗಳು",
+"ನೋಡಿ",
+"ಪ್ರವಾಸದಲ್ಲಿ ಬಳಸಿ",
+"ಇತರ ರೈಲುಗಳು",
+"ಸಮಯ ಮತ್ತು ಲೈವ್ ಸ್ಥಿತಿ ನೋಡಿ",
+"ವಿಮಾನ ಸಂಖ್ಯೆ ಒಂದು ಉಚಿತ ವಿಮಾನ ಪಟ್ಟಿಗೆ (adsbdb) ಹೋಗುತ್ತದೆ.",
+"ರೈಲುಗಳನ್ನು ಈ ಪುಟದೊಳಗೇ ಹುಡುಕಲಾಗುತ್ತದೆ.",
+"ಲೈವ್ ಸ್ಥಿತಿ ಬೇರೆ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.",
+"AI 302 ನಂತಹ ವಿಮಾನ ಸಂಖ್ಯೆ ಬರೆಯಿರಿ. ಭಾರತೀಯ ರೈಲಿಗೆ ಅದರ ಸಂಖ್ಯೆ, ಹೆಸರು, ಅಥವಾ Delhi to Mumbai ನಂತೆ ಎರಡು ನಗರಗಳನ್ನು ಬರೆಯಿರಿ.",
+"$1 ರೈಲುಗಳು ಸಿಕ್ಕಿವೆ. ಒಂದನ್ನು ಆರಿಸಿ.",
+"ಈ ವಿಮಾನದ ಮಾರ್ಗ ಸಿಗಲಿಲ್ಲ. ಸಂಖ್ಯೆ ಪರಿಶೀಲಿಸಿ.",
+"ವಿಮಾನ ಪಟ್ಟಿಯಿಂದ ಉತ್ತರ ಬರಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+"ಪಟ್ಟಿಯಲ್ಲಿ ಈ ರೈಲಿನ ಹೆಸರು ಮಾತ್ರ ಇದೆ.",
+"ಈ ರೈಲು ಉಳಿಸಿದ ಭಾರತೀಯ ರೈಲುಗಳ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ.",
+"ರೈಲು ಸಂಖ್ಯೆಯಲ್ಲಿ 5 ಅಂಕಿಗಳಿರುತ್ತವೆ. ವಿಮಾನ ಸಂಖ್ಯೆ ವಿಮಾನ ಸಂಸ್ಥೆಯ ಅಕ್ಷರಗಳಿಂದ ಶುರುವಾಗುತ್ತದೆ, ಉದಾಹರಣೆಗೆ AI 302.",
+"ಯಾವ ರೈಲೂ ಸಿಗಲಿಲ್ಲ. ಪಟ್ಟಿಯಲ್ಲಿ ಭಾರತೀಯ ರೈಲುಗಳ ಮೊದಲ ಮತ್ತು ಕೊನೆಯ ನಿಲ್ದಾಣಗಳು ಮಾತ್ರ ಇವೆ; ವಿಮಾನಗಳು ಅವುಗಳ ಸಂಖ್ಯೆಯಿಂದ ಸಿಗುತ್ತವೆ.",
+"ಪ್ರವಾಸ ಬರೆಯಿರಿ",
+"ವಿಮಾನ ಅಥವಾ ರೈಲು",
+"ಪ್ರವಾಸ ಯೋಜನೆ",
+"Google Timeline ಅಥವಾ GPX",
+"ನಿಮ್ಮ ಫೈಲ್‌ಗಳು ಈ ಸಾಧನದಲ್ಲೇ ಇರುತ್ತವೆ."
 ]</script>
 <script type="application/json" id="words-or">[
 "ଆପଣ ଯେଉଁଠି ଯେଉଁଠି ଯାଇଛନ୍ତି, ପୁଣି ଦେଖନ୍ତୁ।",
@@ -23128,7 +23758,7 @@ Jhalawar City	Jhalawar, India
 "ଏହି ଡିଭାଇସର ଏହି ବ୍ରାଉଜରରେ ରହେ। ଲେଖାଯାଇଥିବା ଯାତ୍ରା ତିଆରି ହେବା ମାତ୍ରେ ସେଭ ହୁଏ, ଏବଂ ଯାତ୍ରା ଫାଇଲ କେବଳ ଆପଣ “ଯାତ୍ରା ସେଭ କରନ୍ତୁ” ଦବାଇଲେ। ମୋ ଯାତ୍ରା ରୁ ପ୍ରତ୍ୟେକକୁ ଡିଲିଟ କରିପାରିବେ। ଆପଣଙ୍କ ନିଜ ଗୀତ କେବଳ ଏହି ଡିଭାଇସରେ ବ୍ୟବହାର ହୁଏ, ରଖାଯାଏ ନାହିଁ।",
 "କିଛି ଜିନିଷ ଅନ୍ୟ ସେବାରୁ ଆସେ। ଯେକୌଣସି ୱେବସାଇଟ ପରି ସେମାନେ ଆପଣଙ୍କ ଇଣ୍ଟରନେଟ ଠିକଣା (IP) ଦେଖିପାରନ୍ତି, ଏବଂ:",
 "ମାନଚିତ୍ର",
-"(OpenStreetMap) ଏବଂ",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) ଏବଂ",
 "ଉଚ୍ଚତା",
 "(Amazon ରେ ଥିବା ଖୋଲା ଭୂମି ତଥ୍ୟ): ମାନଚିତ୍ରର କେଉଁ ଘରଗୁଡ଼ିକ ଲୋଡ ହେଲା, ଅର୍ଥାତ୍ ମୋଟାମୋଟି ଆପଣ କେଉଁ ଅଞ୍ଚଳରେ ବୁଲିଲେ।",
 "ଲେଖାଯାଇଥିବା ଯାତ୍ରା",
@@ -23579,6 +24209,29 @@ Jhalawar City	Jhalawar, India
 "ସମୟ ସାରଣୀ ବଦଳେ, ତେଣୁ ନିଜ ଟିକେଟ ସହ ମିଳାଇ ଦେଖନ୍ତୁ।",
 "ସମୟ ତାଲିକାରେ ନାହିଁ। ନିଜ ଟିକେଟ ଦେଖି ଲେଖନ୍ତୁ।",
 "ଟ୍ରେନ: Trains at a Glance 2026, ଭାରତୀୟ ରେଳ",
+"ଫ୍ଲାଇଟ୍ କିମ୍ବା ଟ୍ରେନ୍ ଦେଖନ୍ତୁ",
+"ନମ୍ବର ଲେଖି ମାର୍ଗ ଦେଖନ୍ତୁ",
+"ଫ୍ଲାଇଟ୍ କିମ୍ବା ଟ୍ରେନ୍ ନମ୍ବର, ଟ୍ରେନ୍ ନାମ, କିମ୍ବା ଦୁଇଟି ସହର",
+"ଦେଖନ୍ତୁ",
+"ଯାତ୍ରାରେ ବ୍ୟବହାର କରନ୍ତୁ",
+"ଅନ୍ୟ ଟ୍ରେନ୍",
+"ସମୟ ଓ ଲାଇଭ୍ ସ୍ଥିତି ଦେଖନ୍ତୁ",
+"ଫ୍ଲାଇଟ୍ ନମ୍ବର ଏକ ମାଗଣା ଫ୍ଲାଇଟ୍ ତାଲିକା (adsbdb) ପାଖକୁ ଯାଏ।",
+"ଟ୍ରେନ୍ ଏହି ପୃଷ୍ଠା ଭିତରେ ଖୋଜାଯାଏ।",
+"ଲାଇଭ୍ ସ୍ଥିତି ଅନ୍ୟ ୱେବସାଇଟରେ ଖୋଲେ।",
+"ଫ୍ଲାଇଟ୍ ନମ୍ବର ଲେଖନ୍ତୁ, ଯେପରି AI 302। ଭାରତୀୟ ଟ୍ରେନ୍ ପାଇଁ ତାହାର ନମ୍ବର, ନାମ କିମ୍ବା ଦୁଇଟି ସହର ଲେଖନ୍ତୁ, ଯେପରି Delhi to Mumbai।",
+"$1ଟି ଟ୍ରେନ୍ ମିଳିଲା। ଗୋଟିଏ ବାଛନ୍ତୁ।",
+"ଏହି ଫ୍ଲାଇଟର ମାର୍ଗ ମିଳିଲା ନାହିଁ। ନମ୍ବର ଯାଞ୍ଚ କରନ୍ତୁ।",
+"ଫ୍ଲାଇଟ୍ ତାଲିକାରୁ ଉତ୍ତର ମିଳିଲା ନାହିଁ। ଟିକିଏ ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।",
+"ତାଲିକାରେ ଏହି ଟ୍ରେନର କେବଳ ନାମ ଅଛି।",
+"ଏହି ଟ୍ରେନ୍ ଭାରତୀୟ ଟ୍ରେନର ସଞ୍ଚିତ ତାଲିକାରେ ନାହିଁ।",
+"ଟ୍ରେନ୍ ନମ୍ବରରେ 5ଟି ଅଙ୍କ ଥାଏ। ଫ୍ଲାଇଟ୍ ନମ୍ବର ଏୟାରଲାଇନର ଅକ୍ଷରରୁ ଆରମ୍ଭ ହୁଏ, ଯେପରି AI 302।",
+"କୌଣସି ଟ୍ରେନ୍ ମିଳିଲା ନାହିଁ। ତାଲିକାରେ ଭାରତୀୟ ଟ୍ରେନର କେବଳ ପ୍ରଥମ ଓ ଶେଷ ଷ୍ଟେସନ ଅଛି, ଏବଂ ଫ୍ଲାଇଟ୍ ତାହାର ନମ୍ବରରୁ ମିଳେ।",
+"ଯାତ୍ରା ଲେଖନ୍ତୁ",
+"ଫ୍ଲାଇଟ୍ କିମ୍ବା ଟ୍ରେନ୍",
+"ଯାତ୍ରା ଯୋଜନା",
+"Google Timeline କିମ୍ବା GPX",
+"ଆପଣଙ୍କ ଫାଇଲ ଏହି ଡିଭାଇସରେ ରହେ।",
 "ଜାନୁଆରୀ|ଫେବୃଆରୀ|ମାର୍ଚ୍ଚ|ଅପ୍ରେଲ|ମଇ|ଜୁନ|ଜୁଲାଇ|ଅଗଷ୍ଟ|ସେପ୍ଟେମ୍ବର|ଅକ୍ଟୋବର|ନଭେମ୍ବର|ଡିସେମ୍ବର"
 ]</script>
 <script type="application/json" id="words-ml">[
@@ -23765,7 +24418,7 @@ Jhalawar City	Jhalawar, India
 "ഈ ഉപകരണത്തിലെ ഈ ബ്രൗസറിൽ സൂക്ഷിക്കുന്നു. ടൈപ്പ് ചെയ്ത യാത്രകൾ ഉണ്ടാക്കിയ ഉടൻ സേവ് ആകും, യാത്രാ ഫയലുകൾ നിങ്ങൾ “യാത്ര സേവ് ചെയ്യുക” അമർത്തിയാൽ മാത്രം. എന്റെ യാത്രകൾ എന്നതിൽ ഓരോന്നും ഇല്ലാതാക്കാം. നിങ്ങളുടെ സ്വന്തം പാട്ട് ഈ ഉപകരണത്തിൽ മാത്രം ഉപയോഗിക്കും, സൂക്ഷിക്കില്ല.",
 "ചില കാര്യങ്ങൾ മറ്റ് സേവനങ്ങളിൽ നിന്ന് വരുന്നു. ഏത് വെബ്സൈറ്റും പോലെ, അവയ്ക്ക് നിങ്ങളുടെ ഇന്റർനെറ്റ് വിലാസം (IP) കാണാം, കൂടാതെ:",
 "മാപ്പുകൾ",
-"(OpenStreetMap),",
+"(OpenStreetMap, OpenFreeMap, jsDelivr),",
 "ഉയരം",
 "(Amazon-ലെ തുറന്ന ഭൂപ്രകൃതി ഡാറ്റ): മാപ്പിലെ ഏതെല്ലാം ചതുരങ്ങൾ ലോഡ് ആയി, അതായത് ഏകദേശം നിങ്ങൾ യാത്ര ചെയ്ത പ്രദേശങ്ങൾ.",
 "ടൈപ്പ് ചെയ്ത യാത്രകൾ",
@@ -24215,7 +24868,30 @@ Jhalawar City	Jhalawar, India
 "പട്ടികയിൽ ഈ ട്രെയിനിന്റെ പേര് മാത്രമേയുള്ളൂ. നഗരങ്ങളും സമയങ്ങളും സ്വയം എഴുതുക.",
 "സമയക്രമം മാറാറുണ്ട്, അതിനാൽ നിങ്ങളുടെ ടിക്കറ്റുമായി ഒത്തുനോക്കുക.",
 "സമയങ്ങൾ പട്ടികയിലില്ല. നിങ്ങളുടെ ടിക്കറ്റ് നോക്കി എഴുതുക.",
-"ട്രെയിനുകൾ: Trains at a Glance 2026, ഇന്ത്യൻ റെയിൽവേ"
+"ട്രെയിനുകൾ: Trains at a Glance 2026, ഇന്ത്യൻ റെയിൽവേ",
+"വിമാനമോ ട്രെയിനോ നോക്കൂ",
+"നമ്പർ എഴുതി റൂട്ട് കാണൂ",
+"വിമാന അല്ലെങ്കിൽ ട്രെയിൻ നമ്പർ, ട്രെയിനിന്റെ പേര്, അല്ലെങ്കിൽ രണ്ട് നഗരങ്ങൾ",
+"നോക്കൂ",
+"യാത്രയിൽ ഉപയോഗിക്കൂ",
+"മറ്റ് ട്രെയിനുകൾ",
+"സമയവും തത്സമയ നിലയും കാണൂ",
+"വിമാന നമ്പർ ഒരു സൗജന്യ വിമാന പട്ടികയിലേക്ക് (adsbdb) പോകുന്നു.",
+"ട്രെയിനുകൾ ഈ പേജിനുള്ളിൽ തന്നെ തിരയുന്നു.",
+"തത്സമയ നില മറ്റൊരു വെബ്സൈറ്റിൽ തുറക്കും.",
+"AI 302 പോലുള്ള വിമാന നമ്പർ എഴുതൂ. ഇന്ത്യൻ ട്രെയിനിന് അതിന്റെ നമ്പർ, പേര്, അല്ലെങ്കിൽ Delhi to Mumbai പോലെ രണ്ട് നഗരങ്ങൾ എഴുതൂ.",
+"$1 ട്രെയിനുകൾ കണ്ടെത്തി. ഒന്ന് തിരഞ്ഞെടുക്കൂ.",
+"ഈ വിമാനത്തിന്റെ റൂട്ട് കണ്ടെത്തിയില്ല. നമ്പർ പരിശോധിക്കൂ.",
+"വിമാന പട്ടിക മറുപടി നൽകിയില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.",
+"പട്ടികയിൽ ഈ ട്രെയിനിന്റെ പേര് മാത്രമേയുള്ളൂ.",
+"ഈ ട്രെയിൻ സൂക്ഷിച്ച ഇന്ത്യൻ ട്രെയിനുകളുടെ പട്ടികയിൽ ഇല്ല.",
+"ട്രെയിൻ നമ്പറിൽ 5 അക്കങ്ങളുണ്ട്. വിമാന നമ്പർ എയർലൈനിന്റെ അക്ഷരങ്ങളിൽ തുടങ്ങുന്നു, ഉദാഹരണത്തിന് AI 302.",
+"ട്രെയിനൊന്നും കണ്ടെത്തിയില്ല. പട്ടികയിൽ ഇന്ത്യൻ ട്രെയിനുകളുടെ ആദ്യത്തെയും അവസാനത്തെയും സ്റ്റേഷനുകൾ മാത്രമേയുള്ളൂ; വിമാനങ്ങൾ നമ്പർ വഴിയാണ് കണ്ടെത്തുന്നത്.",
+"യാത്ര എഴുതൂ",
+"വിമാനം അല്ലെങ്കിൽ ട്രെയിൻ",
+"യാത്രാ പ്ലാൻ",
+"Google Timeline അല്ലെങ്കിൽ GPX",
+"ഫയലുകൾ ഈ ഉപകരണത്തിൽ തന്നെ."
 ]</script>
 <script type="application/json" id="words-pa">[
 "ਤੁਸੀਂ ਜਿੱਥੇ ਜਿੱਥੇ ਗਏ, ਦੁਬਾਰਾ ਦੇਖੋ।",
@@ -24401,7 +25077,7 @@ Jhalawar City	Jhalawar, India
 "ਇਸੇ ਡਿਵਾਈਸ ਦੇ ਇਸੇ ਬ੍ਰਾਊਜ਼ਰ ਵਿੱਚ ਰਹਿੰਦੀਆਂ ਹਨ। ਲਿਖੀਆਂ ਯਾਤਰਾਵਾਂ ਬਣਦੇ ਹੀ ਸੰਭਾਲੀਆਂ ਜਾਂਦੀਆਂ ਹਨ, ਅਤੇ ਯਾਤਰਾ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਜਦੋਂ ਤੁਸੀਂ “ਯਾਤਰਾ ਸੰਭਾਲੋ” ਦਬਾਓ। ਮੇਰੀਆਂ ਯਾਤਰਾਵਾਂ ਵਿੱਚੋਂ ਹਰ ਇੱਕ ਨੂੰ ਮਿਟਾ ਸਕਦੇ ਹੋ। ਤੁਹਾਡਾ ਆਪਣਾ ਗੀਤ ਸਿਰਫ਼ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਵਰਤਿਆ ਜਾਂਦਾ ਹੈ ਅਤੇ ਰੱਖਿਆ ਨਹੀਂ ਜਾਂਦਾ।",
 "ਕੁਝ ਚੀਜ਼ਾਂ ਹੋਰ ਸੇਵਾਵਾਂ ਤੋਂ ਆਉਂਦੀਆਂ ਹਨ। ਹਰ ਵੈੱਬਸਾਈਟ ਵਾਂਗ ਉਹ ਤੁਹਾਡਾ ਇੰਟਰਨੈੱਟ ਪਤਾ (IP) ਦੇਖ ਸਕਦੀਆਂ ਹਨ, ਅਤੇ:",
 "ਨਕਸ਼ੇ",
-"(OpenStreetMap) ਅਤੇ",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) ਅਤੇ",
 "ਉਚਾਈ",
 "(Amazon ’ਤੇ ਜ਼ਮੀਨ ਦਾ ਖੁੱਲ੍ਹਾ ਡਾਟਾ): ਨਕਸ਼ੇ ਦੇ ਕਿਹੜੇ ਖਾਨੇ ਲੋਡ ਹੋਏ, ਯਾਨੀ ਮੋਟੇ ਤੌਰ ’ਤੇ ਤੁਸੀਂ ਕਿਹੜੇ ਇਲਾਕਿਆਂ ਵਿੱਚ ਗਏ।",
 "ਲਿਖੀਆਂ ਯਾਤਰਾਵਾਂ",
@@ -24852,6 +25528,29 @@ Jhalawar City	Jhalawar, India
 "ਸਮਾਂ-ਸਾਰਣੀ ਬਦਲਦੀ ਰਹਿੰਦੀ ਹੈ, ਇਸ ਲਈ ਆਪਣੀ ਟਿਕਟ ਨਾਲ ਮਿਲਾ ਲਓ।",
 "ਸਮਾਂ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਆਪਣੀ ਟਿਕਟ ਤੋਂ ਦੇਖ ਕੇ ਲਿਖੋ।",
 "ਰੇਲਗੱਡੀਆਂ: Trains at a Glance 2026, ਭਾਰਤੀ ਰੇਲ",
+"ਫਲਾਈਟ ਜਾਂ ਟ੍ਰੇਨ ਦੇਖੋ",
+"ਨੰਬਰ ਲਿਖੋ ਅਤੇ ਰੂਟ ਦੇਖੋ",
+"ਫਲਾਈਟ ਜਾਂ ਟ੍ਰੇਨ ਦਾ ਨੰਬਰ, ਟ੍ਰੇਨ ਦਾ ਨਾਮ, ਜਾਂ ਦੋ ਸ਼ਹਿਰ",
+"ਦੇਖੋ",
+"ਇਸਨੂੰ ਯਾਤਰਾ ਵਿੱਚ ਵਰਤੋ",
+"ਹੋਰ ਟ੍ਰੇਨਾਂ",
+"ਸਮਾਂ ਅਤੇ ਲਾਈਵ ਸਥਿਤੀ ਦੇਖੋ",
+"ਫਲਾਈਟ ਨੰਬਰ ਇੱਕ ਮੁਫ਼ਤ ਫਲਾਈਟ ਸੂਚੀ (adsbdb) ਕੋਲ ਜਾਂਦਾ ਹੈ।",
+"ਟ੍ਰੇਨਾਂ ਇਸੇ ਪੰਨੇ ਦੇ ਅੰਦਰ ਲੱਭੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+"ਲਾਈਵ ਸਥਿਤੀ ਦੂਜੀ ਵੈੱਬਸਾਈਟ 'ਤੇ ਖੁੱਲ੍ਹਦੀ ਹੈ।",
+"ਫਲਾਈਟ ਨੰਬਰ ਲਿਖੋ, ਜਿਵੇਂ AI 302। ਭਾਰਤੀ ਟ੍ਰੇਨ ਲਈ ਉਸਦਾ ਨੰਬਰ, ਨਾਮ ਜਾਂ ਦੋ ਸ਼ਹਿਰ ਲਿਖੋ, ਜਿਵੇਂ Delhi to Mumbai।",
+"$1 ਟ੍ਰੇਨਾਂ ਮਿਲੀਆਂ। ਇੱਕ ਚੁਣੋ।",
+"ਇਸ ਫਲਾਈਟ ਦਾ ਰੂਟ ਨਹੀਂ ਮਿਲਿਆ। ਨੰਬਰ ਜਾਂਚੋ।",
+"ਫਲਾਈਟ ਸੂਚੀ ਤੋਂ ਜਵਾਬ ਨਹੀਂ ਆਇਆ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+"ਸੂਚੀ ਵਿੱਚ ਇਸ ਟ੍ਰੇਨ ਦਾ ਸਿਰਫ਼ ਨਾਮ ਹੈ।",
+"ਇਹ ਟ੍ਰੇਨ ਭਾਰਤੀ ਟ੍ਰੇਨਾਂ ਦੀ ਸੰਭਾਲੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
+"ਟ੍ਰੇਨ ਨੰਬਰ ਵਿੱਚ 5 ਅੰਕ ਹੁੰਦੇ ਹਨ। ਫਲਾਈਟ ਨੰਬਰ ਏਅਰਲਾਈਨ ਦੇ ਅੱਖਰਾਂ ਨਾਲ ਸ਼ੁਰੂ ਹੁੰਦਾ ਹੈ, ਜਿਵੇਂ AI 302।",
+"ਕੋਈ ਟ੍ਰੇਨ ਨਹੀਂ ਮਿਲੀ। ਸੂਚੀ ਵਿੱਚ ਭਾਰਤੀ ਟ੍ਰੇਨਾਂ ਦੇ ਸਿਰਫ਼ ਪਹਿਲੇ ਅਤੇ ਆਖਰੀ ਸਟੇਸ਼ਨ ਹਨ, ਅਤੇ ਫਲਾਈਟ ਆਪਣੇ ਨੰਬਰ ਨਾਲ ਲੱਭਦੀ ਹੈ।",
+"ਯਾਤਰਾ ਲਿਖੋ",
+"ਫਲਾਈਟ ਜਾਂ ਟ੍ਰੇਨ",
+"ਯਾਤਰਾ ਯੋਜਨਾ",
+"Google Timeline ਜਾਂ GPX",
+"ਤੁਹਾਡੀਆਂ ਫ਼ਾਈਲਾਂ ਇਸੇ ਡਿਵਾਈਸ ’ਤੇ ਰਹਿੰਦੀਆਂ ਹਨ।",
 "ਜਨਵਰੀ|ਫ਼ਰਵਰੀ|ਮਾਰਚ|ਅਪ੍ਰੈਲ|ਮਈ|ਜੂਨ|ਜੁਲਾਈ|ਅਗਸਤ|ਸਤੰਬਰ|ਅਕਤੂਬਰ|ਨਵੰਬਰ|ਦਸੰਬਰ"
 ]</script>
 <script type="application/json" id="words-es">[
@@ -25038,7 +25737,7 @@ Jhalawar City	Jhalawar, India
 "se guardan en este navegador, en este dispositivo. Los viajes escritos se guardan en cuanto los creas, y los archivos de viaje solo cuando pulsas “Guardar viaje”. Puedes eliminar cada uno en Mis viajes. Tu propia canción solo se usa en este dispositivo y no se guarda.",
 "Algunas cosas sí vienen de otros servicios. Como cualquier sitio web, pueden ver tu dirección de internet (IP) y:",
 "Mapas",
-"(OpenStreetMap) y",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) y",
 "alturas",
 "(mosaicos de relieve abiertos en Amazon): qué cuadros del mapa se cargan, es decir, más o menos las zonas por las que viajaste.",
 "Viajes escritos",
@@ -25488,7 +26187,30 @@ Jhalawar City	Jhalawar, India
 "La lista solo tiene el nombre de este tren. Escribe tú las ciudades y los horarios.",
 "Los horarios cambian, así que compruébalo con tu billete.",
 "Los horarios no están en la lista. Cópialos de tu billete.",
-"Trenes: Trains at a Glance 2026, Indian Railways"
+"Trenes: Trains at a Glance 2026, Indian Railways",
+"Consultar un vuelo o tren",
+"Escribe su número y mira la ruta",
+"Número de vuelo o tren, nombre del tren o dos ciudades",
+"Consultar",
+"Usarlo en un viaje",
+"Otros trenes",
+"Ver horarios y estado en directo",
+"El número de vuelo va a una lista de vuelos gratuita (adsbdb).",
+"Los trenes se buscan dentro de esta página.",
+"El estado en directo abre otra web.",
+"Escribe un número de vuelo, como AI 302. Para un tren de la India, escribe su número, su nombre o dos ciudades, como Delhi to Mumbai.",
+"$1 trenes encontrados. Elige uno.",
+"No se encontró la ruta de este vuelo. Comprueba el número.",
+"La lista de vuelos no respondió. Inténtalo de nuevo en un momento.",
+"La lista solo tiene el nombre de este tren.",
+"Este tren no está en la lista guardada de trenes de la India.",
+"Un número de tren tiene 5 cifras. Un número de vuelo empieza con las letras de su aerolínea, como AI 302.",
+"No se encontró ningún tren. La lista solo tiene la primera y la última estación de los trenes de la India, y los vuelos se buscan por su número.",
+"Escribir un viaje",
+"Vuelo o tren",
+"Itinerario",
+"Google Timeline o GPX",
+"Tus archivos se quedan en este dispositivo."
 ]</script>
 <script type="application/json" id="words-fr">[
 "Revivez les lieux où vous êtes allé.",
@@ -25674,7 +26396,7 @@ Jhalawar City	Jhalawar, India
 "sont gardés dans ce navigateur, sur cet appareil. Les voyages saisis sont gardés dès que vous les créez, et les fichiers de voyage seulement quand vous appuyez sur « Enregistrer le voyage ». Vous pouvez supprimer chacun d'eux dans Mes voyages. Votre propre chanson sert uniquement sur cet appareil et n'est pas conservée.",
 "Certaines choses viennent d'autres services. Comme tout site web, ils peuvent voir votre adresse internet (IP), et :",
 "Cartes",
-"(OpenStreetMap) et",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) et",
 "altitudes",
 "(tuiles de relief ouvertes sur Amazon) : quels carrés de la carte sont chargés, donc à peu près les régions traversées.",
 "Voyages saisis",
@@ -26124,7 +26846,30 @@ Jhalawar City	Jhalawar, India
 "La liste ne contient que le nom de ce train. Saisissez les villes et les horaires vous-même.",
 "Les horaires changent : vérifiez avec votre billet.",
 "Les horaires ne sont pas dans la liste. Recopiez-les de votre billet.",
-"Trains : Trains at a Glance 2026, Indian Railways"
+"Trains : Trains at a Glance 2026, Indian Railways",
+"Vérifier un vol ou un train",
+"Tapez son numéro pour voir le trajet",
+"Numéro de vol ou de train, nom du train ou deux villes",
+"Vérifier",
+"L'utiliser dans un voyage",
+"Autres trains",
+"Voir les horaires et l'état en direct",
+"Le numéro de vol est envoyé à une liste de vols gratuite (adsbdb).",
+"Les trains sont cherchés dans cette page.",
+"L'état en direct ouvre un autre site.",
+"Tapez un numéro de vol, comme AI 302. Pour un train indien, tapez son numéro, son nom ou deux villes, comme Delhi to Mumbai.",
+"$1 trains trouvés. Choisissez-en un.",
+"Aucun trajet trouvé pour ce vol. Vérifiez son numéro.",
+"La liste des vols n'a pas répondu. Réessayez dans un instant.",
+"La liste n'a que le nom de ce train.",
+"Ce train n'est pas dans la liste enregistrée des trains indiens.",
+"Un numéro de train a 5 chiffres. Un numéro de vol commence par les lettres de sa compagnie, comme AI 302.",
+"Aucun train trouvé. La liste n'a que la première et la dernière gare des trains indiens, et les vols se cherchent par leur numéro.",
+"Saisir un voyage",
+"Vol ou train",
+"Itinéraire",
+"Google Timeline ou GPX",
+"Vos fichiers restent sur cet appareil."
 ]</script>
 <script type="application/json" id="words-de">[
 "Schau zurück auf deine Reisen.",
@@ -26310,7 +27055,7 @@ Jhalawar City	Jhalawar, India
 "bleiben in diesem Browser auf diesem Gerät. Eingetippte Reisen werden behalten, sobald du sie erstellst, Reisedateien nur, wenn du auf „Reise speichern“ drückst. Du kannst jede in Meine Reisen löschen. Dein eigener Song wird nur auf diesem Gerät verwendet und nicht behalten.",
 "Einiges kommt von anderen Diensten. Wie jede Website können sie deine Internetadresse (IP) sehen, und:",
 "Karten",
-"(OpenStreetMap) und",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) und",
 "Höhen",
 "(offene Geländekacheln bei Amazon): welche Kartenquadrate geladen werden, also ungefähr die Gegenden, in denen du gereist bist.",
 "Eingetippte Reisen",
@@ -26760,7 +27505,30 @@ Jhalawar City	Jhalawar, India
 "Die Liste enthält nur den Namen dieses Zuges. Gib Städte und Zeiten selbst ein.",
 "Fahrpläne ändern sich, vergleiche das mit deinem Ticket.",
 "Die Zeiten stehen nicht in der Liste. Übernimm sie von deinem Ticket.",
-"Züge: Trains at a Glance 2026, Indian Railways"
+"Züge: Trains at a Glance 2026, Indian Railways",
+"Flug oder Zug nachsehen",
+"Nummer eingeben und Strecke sehen",
+"Flug- oder Zugnummer, Zugname oder zwei Städte",
+"Nachsehen",
+"Für eine Reise verwenden",
+"Andere Züge",
+"Zeiten und Live-Status ansehen",
+"Eine Flugnummer geht an eine kostenlose Flugliste (adsbdb).",
+"Züge werden in dieser Seite selbst gesucht.",
+"Der Live-Status öffnet eine andere Website.",
+"Gib eine Flugnummer ein, etwa AI 302. Für einen indischen Zug gib seine Nummer, seinen Namen oder zwei Städte ein, etwa Delhi to Mumbai.",
+"$1 Züge gefunden. Wähle einen.",
+"Für diesen Flug wurde keine Strecke gefunden. Prüfe die Nummer.",
+"Die Flugliste hat nicht geantwortet. Versuche es gleich noch einmal.",
+"Die Liste hat nur den Namen dieses Zuges.",
+"Dieser Zug steht nicht in der gespeicherten Liste indischer Züge.",
+"Eine Zugnummer hat 5 Ziffern. Eine Flugnummer beginnt mit den Buchstaben der Airline, etwa AI 302.",
+"Kein Zug gefunden. Die Liste hat nur den ersten und letzten Bahnhof indischer Züge, und Flüge findet man über ihre Nummer.",
+"Reise eintippen",
+"Flug oder Zug",
+"Reiseplan",
+"Google Timeline oder GPX",
+"Deine Dateien bleiben auf diesem Gerät."
 ]</script>
 <script type="application/json" id="words-pt">[
 "Relembre por onde você passou.",
@@ -26946,7 +27714,7 @@ Jhalawar City	Jhalawar, India
 "ficam neste navegador, neste aparelho. Viagens digitadas são guardadas assim que você as cria, e arquivos de viagem só quando você toca em “Salvar viagem”. Você pode excluir cada uma em Minhas viagens. Sua própria música só é usada neste aparelho e não é guardada.",
 "Algumas coisas vêm de outros serviços. Como qualquer site, eles podem ver seu endereço de internet (IP) e:",
 "Mapas",
-"(OpenStreetMap) e",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) e",
 "altitudes",
 "(blocos de relevo abertos na Amazon): quais quadrados do mapa são carregados, ou seja, mais ou menos as regiões por onde você viajou.",
 "Viagens digitadas",
@@ -27396,7 +28164,30 @@ Jhalawar City	Jhalawar, India
 "A lista só tem o nome deste trem. Digite as cidades e os horários você mesmo.",
 "Os horários mudam, então confira com sua passagem.",
 "Os horários não estão na lista. Copie-os da sua passagem.",
-"Trens: Trains at a Glance 2026, Indian Railways"
+"Trens: Trains at a Glance 2026, Indian Railways",
+"Ver um voo ou trem",
+"Digite o número para ver a rota",
+"Número do voo ou trem, nome do trem ou duas cidades",
+"Ver",
+"Usar em uma viagem",
+"Outros trens",
+"Ver horários e situação ao vivo",
+"O número do voo vai para uma lista de voos gratuita (adsbdb).",
+"Os trens são procurados dentro desta página.",
+"A situação ao vivo abre outro site.",
+"Digite um número de voo, como AI 302. Para um trem da Índia, digite o número, o nome ou duas cidades, como Delhi to Mumbai.",
+"$1 trens encontrados. Escolha um.",
+"Nenhuma rota encontrada para este voo. Confira o número.",
+"A lista de voos não respondeu. Tente de novo daqui a pouco.",
+"A lista só tem o nome deste trem.",
+"Este trem não está na lista salva de trens da Índia.",
+"Um número de trem tem 5 dígitos. Um número de voo começa com as letras da companhia aérea, como AI 302.",
+"Nenhum trem encontrado. A lista só tem a primeira e a última estação dos trens da Índia, e os voos são encontrados pelo número.",
+"Digitar uma viagem",
+"Voo ou trem",
+"Roteiro",
+"Google Timeline ou GPX",
+"Seus arquivos ficam neste aparelho."
 ]</script>
 <script type="application/json" id="words-it">[
 "Rivivi i luoghi in cui sei stato.",
@@ -27582,7 +28373,7 @@ Jhalawar City	Jhalawar, India
 "sono conservati in questo browser, su questo dispositivo. I viaggi scritti si conservano appena li crei, i file di viaggio solo quando premi “Salva viaggio”. Puoi eliminarli uno per uno in I miei viaggi. La tua canzone è usata solo su questo dispositivo e non viene conservata.",
 "Alcune cose arrivano da altri servizi. Come ogni sito web, possono vedere il tuo indirizzo internet (IP), e:",
 "Mappe",
-"(OpenStreetMap) e",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) e",
 "altitudini",
 "(tasselli aperti del terreno su Amazon): quali riquadri della mappa vengono caricati, quindi all'incirca le zone in cui hai viaggiato.",
 "Viaggi scritti",
@@ -28032,7 +28823,30 @@ Jhalawar City	Jhalawar, India
 "L'elenco contiene solo il nome di questo treno. Scrivi tu le città e gli orari.",
 "Gli orari cambiano, quindi controlla con il tuo biglietto.",
 "Gli orari non sono nell'elenco. Copiali dal tuo biglietto.",
-"Treni: Trains at a Glance 2026, Indian Railways"
+"Treni: Trains at a Glance 2026, Indian Railways",
+"Controlla un volo o un treno",
+"Scrivi il numero per vedere il percorso",
+"Numero del volo o del treno, nome del treno o due città",
+"Controlla",
+"Usalo in un viaggio",
+"Altri treni",
+"Vedi orari e stato in tempo reale",
+"Il numero del volo va a un elenco di voli gratuito (adsbdb).",
+"I treni si cercano dentro questa pagina.",
+"Lo stato in tempo reale apre un altro sito.",
+"Scrivi un numero di volo, come AI 302. Per un treno indiano, scrivi il numero, il nome o due città, come Delhi to Mumbai.",
+"$1 treni trovati. Scegline uno.",
+"Nessun percorso trovato per questo volo. Controlla il numero.",
+"L'elenco dei voli non ha risposto. Riprova tra un momento.",
+"L'elenco ha solo il nome di questo treno.",
+"Questo treno non è nell'elenco salvato dei treni indiani.",
+"Un numero di treno ha 5 cifre. Un numero di volo inizia con le lettere della compagnia aerea, come AI 302.",
+"Nessun treno trovato. L'elenco ha solo la prima e l'ultima stazione dei treni indiani, e i voli si trovano con il loro numero.",
+"Scrivi un viaggio",
+"Volo o treno",
+"Itinerario",
+"Google Timeline o GPX",
+"I tuoi file restano su questo dispositivo."
 ]</script>
 <script type="application/json" id="words-ru">[
 "Вспомните, где вы побывали.",
@@ -28218,7 +29032,7 @@ Jhalawar City	Jhalawar, India
 "хранятся в этом браузере на этом устройстве. Введённые поездки сохраняются сразу, а файлы поездок только после нажатия «Сохранить поездку». Каждую можно удалить в «Моих поездках». Ваша песня используется только на этом устройстве и не сохраняется.",
 "Кое-что приходит из других служб. Как и любой сайт, они видят ваш интернет-адрес (IP), а также:",
 "Карты",
-"(OpenStreetMap) и",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) и",
 "высоты",
 "(открытые данные рельефа на Amazon): какие квадраты карты загружаются, то есть примерно те места, где вы ездили.",
 "Введённые поездки",
@@ -28668,7 +29482,30 @@ Jhalawar City	Jhalawar, India
 "В списке есть только название этого поезда. Введите города и время сами.",
 "Расписание меняется, поэтому сверьтесь с билетом.",
 "Времени нет в списке. Перепишите его с билета.",
-"Поезда: Trains at a Glance 2026, Indian Railways"
+"Поезда: Trains at a Glance 2026, Indian Railways",
+"Найти рейс или поезд",
+"Введите номер и увидите маршрут",
+"Номер рейса или поезда, название поезда или два города",
+"Найти",
+"Добавить в поездку",
+"Другие поезда",
+"Время и статус онлайн",
+"Номер рейса отправляется в бесплатный список рейсов (adsbdb).",
+"Поезда ищутся внутри этой страницы.",
+"Статус онлайн открывается на другом сайте.",
+"Введите номер рейса, например AI 302. Для индийского поезда введите его номер, название или два города, например Delhi to Mumbai.",
+"Найдено поездов: $1. Выберите один.",
+"Маршрут этого рейса не найден. Проверьте номер.",
+"Список рейсов не ответил. Попробуйте ещё раз чуть позже.",
+"В списке есть только название этого поезда.",
+"Этого поезда нет в сохранённом списке индийских поездов.",
+"В номере поезда 5 цифр. Номер рейса начинается с букв авиакомпании, например AI 302.",
+"Поезд не найден. В списке есть только первая и последняя станции индийских поездов, а рейсы ищутся по номеру.",
+"Ввести поездку",
+"Рейс или поезд",
+"План поездки",
+"Google Timeline или GPX",
+"Файлы остаются на этом устройстве."
 ]</script>
 <script type="application/json" id="words-zh">[
 "回看你走过的地方。",
@@ -28854,7 +29691,7 @@ Jhalawar City	Jhalawar, India
 "保存在本设备的这个浏览器中。输入的旅行在创建后立即保存，旅行文件只有在你按下“保存旅行”后才保存。你可以在“我的旅行”中逐个删除。你自己的歌曲只在本设备上使用，不会保留。",
 "有些内容确实来自其他服务。和任何网站一样，它们能看到你的网络地址（IP），以及：",
 "地图",
-"（OpenStreetMap）和",
+"（OpenStreetMap, OpenFreeMap, jsDelivr）和",
 "海拔",
 "（Amazon 上的开放地形图块）：加载了哪些地图方块，也就是你大致去过的区域。",
 "输入的旅行",
@@ -29304,7 +30141,30 @@ Jhalawar City	Jhalawar, India
 "列表中只有此列车的名称。请自行输入城市和时间。",
 "时刻表会变动，请与车票核对。",
 "列表中没有时间。请按车票输入。",
-"列车：Trains at a Glance 2026，Indian Railways"
+"列车：Trains at a Glance 2026，Indian Railways",
+"查询航班或火车",
+"输入编号，查看路线",
+"航班号或车次、列车名称，或两个城市",
+"查询",
+"用到行程中",
+"其他列车",
+"查看时刻和实时状态",
+"航班号会发送到一个免费的航班列表（adsbdb）。",
+"火车在本页面内查找。",
+"实时状态会打开另一个网站。",
+"输入航班号，例如 AI 302。查询印度火车，请输入车次、名称或两个城市，例如 Delhi to Mumbai。",
+"找到 $1 趟列车。请选择一趟。",
+"没有找到这个航班的路线。请检查航班号。",
+"航班列表没有响应。请稍后再试。",
+"列表中只有这趟列车的名称。",
+"这趟列车不在已保存的印度列车列表中。",
+"车次有 5 位数字。航班号以航空公司的字母开头，例如 AI 302。",
+"没有找到列车。列表中只有印度列车的始发站和终点站，航班要用航班号查找。",
+"输入旅行",
+"航班或火车",
+"行程单",
+"Google Timeline 或 GPX",
+"你的文件留在这台设备上。"
 ]</script>
 <script type="application/json" id="words-ja">[
 "旅した場所を、もう一度。",
@@ -29490,7 +30350,7 @@ Jhalawar City	Jhalawar, India
 "は、この端末のこのブラウザに保存されます。入力した旅は作るとすぐに、旅のファイルは「旅を保存」を押したときだけ保存されます。マイトリップで1つずつ削除できます。自分の曲はこの端末でだけ使われ、保存されません。",
 "一部は他のサービスから届きます。どのウェブサイトとも同じように、相手にはあなたのインターネットアドレス（IP）と次のことがわかります：",
 "地図",
-"（OpenStreetMap）と",
+"（OpenStreetMap, OpenFreeMap, jsDelivr）と",
 "標高",
 "（Amazon 上の公開地形データ）：どの地図の区画が読み込まれたか。つまり、おおよその旅先です。",
 "入力した旅",
@@ -29940,7 +30800,30 @@ Jhalawar City	Jhalawar, India
 "一覧にはこの列車の名前しかありません。都市と時刻を自分で入力してください。",
 "時刻表は変わることがあるため、乗車券で確認してください。",
 "時刻は一覧にありません。乗車券を見て入力してください。",
-"列車：Trains at a Glance 2026、Indian Railways"
+"列車：Trains at a Glance 2026、Indian Railways",
+"フライトや列車を調べる",
+"番号を入力してルートを表示",
+"便名か列車番号、列車名、または2つの都市",
+"調べる",
+"旅行に使う",
+"ほかの列車",
+"時刻と運行状況を見る",
+"便名は無料のフライト一覧（adsbdb）に送られます。",
+"列車はこのページの中で検索します。",
+"運行状況は別のサイトで開きます。",
+"AI 302 のような便名を入力してください。インドの列車は、番号、名前、または Delhi to Mumbai のように2つの都市を入力してください。",
+"$1本の列車が見つかりました。1つ選んでください。",
+"この便のルートが見つかりませんでした。番号を確認してください。",
+"フライト一覧から応答がありません。少し待ってからもう一度お試しください。",
+"一覧にはこの列車の名前しかありません。",
+"この列車は保存されたインドの列車一覧にありません。",
+"列車番号は5桁です。便名は AI 302 のように航空会社の文字で始まります。",
+"列車が見つかりませんでした。一覧にはインドの列車の始発駅と終着駅だけがあり、フライトは便名で検索します。",
+"旅を入力",
+"フライトか列車",
+"旅程表",
+"Google Timeline か GPX",
+"ファイルはこの端末に残ります。"
 ]</script>
 <script type="application/json" id="words-ko">[
 "지나온 길을 다시 돌아보세요.",
@@ -30126,7 +31009,7 @@ Jhalawar City	Jhalawar, India
 "은 이 기기의 이 브라우저에 보관돼요. 입력한 여행은 만들자마자, 여행 파일은 “여행 저장”을 누를 때만 보관돼요. 내 여행에서 하나씩 삭제할 수 있어요. 내 노래는 이 기기에서만 쓰이고 보관되지 않아요.",
 "일부는 다른 서비스에서 가져와요. 다른 웹사이트처럼 이 서비스들은 내 인터넷 주소(IP)와 다음을 볼 수 있어요:",
 "지도",
-"(OpenStreetMap) 및",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) 및",
 "고도",
 "(Amazon의 공개 지형 데이터): 어떤 지도 조각을 불러오는지, 즉 대략 어느 지역을 여행했는지.",
 "입력한 여행",
@@ -30576,7 +31459,30 @@ Jhalawar City	Jhalawar, India
 "목록에는 이 열차의 이름만 있어요. 도시와 시간을 직접 입력하세요.",
 "시간표는 바뀔 수 있으니 승차권과 비교해 확인하세요.",
 "시간이 목록에 없어요. 승차권을 보고 입력하세요.",
-"열차: Trains at a Glance 2026, Indian Railways"
+"열차: Trains at a Glance 2026, Indian Railways",
+"항공편이나 기차 조회",
+"번호를 입력하면 경로가 보여요",
+"항공편이나 기차 번호, 기차 이름 또는 두 도시",
+"조회",
+"여행에 사용",
+"다른 기차",
+"시간과 실시간 상태 보기",
+"항공편 번호는 무료 항공편 목록(adsbdb)으로 전송됩니다.",
+"기차는 이 페이지 안에서 찾습니다.",
+"실시간 상태는 다른 웹사이트에서 열립니다.",
+"AI 302 같은 항공편 번호를 입력하세요. 인도 기차는 번호, 이름 또는 Delhi to Mumbai처럼 두 도시를 입력하세요.",
+"기차 $1개를 찾았습니다. 하나를 고르세요.",
+"이 항공편의 경로를 찾지 못했습니다. 번호를 확인하세요.",
+"항공편 목록이 응답하지 않았습니다. 잠시 후 다시 시도하세요.",
+"목록에는 이 기차의 이름만 있습니다.",
+"이 기차는 저장된 인도 기차 목록에 없습니다.",
+"기차 번호는 5자리입니다. 항공편 번호는 AI 302처럼 항공사 글자로 시작합니다.",
+"기차를 찾지 못했습니다. 목록에는 인도 기차의 첫 역과 마지막 역만 있으며, 항공편은 번호로 찾습니다.",
+"여행 입력",
+"항공편 또는 기차",
+"여행 일정표",
+"Google Timeline 또는 GPX",
+"파일은 이 기기에 남아요."
 ]</script>
 <script type="application/json" id="words-ar">[
 "استعد الأماكن التي زرتها.",
@@ -30762,7 +31668,7 @@ Jhalawar City	Jhalawar, India
 "تُحفظ في هذا المتصفح على هذا الجهاز. تُحفظ الرحلات المكتوبة فور إنشائها، وملفات الرحلات فقط عند الضغط على \"حفظ الرحلة\". يمكنك حذف كل واحدة منها في \"رحلاتي\". أغنيتك الخاصة تُستخدم على هذا الجهاز فقط ولا تُحفظ.",
 "بعض الأشياء تأتي من خدمات أخرى. وكأي موقع، يمكنها رؤية عنوانك على الإنترنت (IP) وما يلي:",
 "الخرائط",
-"(OpenStreetMap) و",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) و",
 "الارتفاعات",
 "(بيانات تضاريس مفتوحة على Amazon): أي مربعات الخريطة تم تحميلها، أي المناطق التي سافرت فيها تقريبًا.",
 "الرحلات المكتوبة",
@@ -31212,7 +32118,30 @@ Jhalawar City	Jhalawar, India
 "لا تحتوي القائمة إلا على اسم هذا القطار. اكتب المدينتين والأوقات بنفسك.",
 "تتغير جداول المواعيد، لذا تحقق من تذكرتك.",
 "الأوقات ليست في القائمة. اكتبها من تذكرتك.",
-"القطارات: Trains at a Glance 2026، Indian Railways"
+"القطارات: Trains at a Glance 2026، Indian Railways",
+"ابحث عن رحلة جوية أو قطار",
+"اكتب الرقم لترى المسار",
+"رقم الرحلة أو القطار، أو اسم القطار، أو مدينتان",
+"بحث",
+"استخدمه في رحلة",
+"قطارات أخرى",
+"عرض المواعيد والحالة المباشرة",
+"يُرسل رقم الرحلة إلى قائمة رحلات مجانية (adsbdb).",
+"يجري البحث عن القطارات داخل هذه الصفحة.",
+"تُفتح الحالة المباشرة في موقع آخر.",
+"اكتب رقم رحلة، مثل AI 302. لقطار هندي، اكتب رقمه أو اسمه أو مدينتين، مثل Delhi to Mumbai.",
+"عدد القطارات الموجودة: $1. اختر واحدًا.",
+"لم يُعثر على مسار لهذه الرحلة. تحقق من رقمها.",
+"لم تستجب قائمة الرحلات. حاول مرة أخرى بعد قليل.",
+"القائمة فيها اسم هذا القطار فقط.",
+"هذا القطار ليس في القائمة المحفوظة للقطارات الهندية.",
+"رقم القطار من 5 أرقام. ويبدأ رقم الرحلة بأحرف شركة الطيران، مثل AI 302.",
+"لم يُعثر على قطار. القائمة فيها المحطة الأولى والأخيرة فقط للقطارات الهندية، أما الرحلات الجوية فتُوجد برقمها.",
+"اكتب رحلة",
+"طيران أو قطار",
+"برنامج رحلة",
+"Google Timeline أو GPX",
+"تبقى ملفاتك على هذا الجهاز."
 ]</script>
 <script type="application/json" id="words-id">[
 "Kenang kembali tempat yang pernah Anda datangi.",
@@ -31398,7 +32327,7 @@ Jhalawar City	Jhalawar, India
 "disimpan di browser ini, di perangkat ini. Perjalanan yang diketik disimpan begitu dibuat, dan file perjalanan hanya saat Anda menekan “Simpan perjalanan”. Anda bisa menghapusnya satu per satu di Perjalanan saya. Lagu Anda sendiri hanya dipakai di perangkat ini dan tidak disimpan.",
 "Beberapa hal memang datang dari layanan lain. Seperti situs web mana pun, mereka bisa melihat alamat internet (IP) Anda, dan:",
 "Peta",
-"(OpenStreetMap) dan",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) dan",
 "ketinggian",
 "(data medan terbuka di Amazon): kotak peta mana yang dimuat, jadi kira-kira daerah yang Anda lalui.",
 "Perjalanan yang diketik",
@@ -31848,7 +32777,30 @@ Jhalawar City	Jhalawar, India
 "Daftar ini hanya memuat nama kereta ini. Ketik sendiri kota dan waktunya.",
 "Jadwal bisa berubah, jadi cocokkan dengan tiket Anda.",
 "Waktunya tidak ada di daftar. Ketik sesuai tiket Anda.",
-"Kereta: Trains at a Glance 2026, Indian Railways"
+"Kereta: Trains at a Glance 2026, Indian Railways",
+"Cek penerbangan atau kereta",
+"Ketik nomornya untuk melihat rute",
+"Nomor penerbangan atau kereta, nama kereta, atau dua kota",
+"Cek",
+"Pakai dalam perjalanan",
+"Kereta lain",
+"Lihat jadwal dan status langsung",
+"Nomor penerbangan dikirim ke daftar penerbangan gratis (adsbdb).",
+"Kereta dicari di dalam halaman ini.",
+"Status langsung membuka situs lain.",
+"Ketik nomor penerbangan, seperti AI 302. Untuk kereta India, ketik nomornya, namanya, atau dua kota, seperti Delhi to Mumbai.",
+"$1 kereta ditemukan. Pilih satu.",
+"Rute penerbangan ini tidak ditemukan. Periksa nomornya.",
+"Daftar penerbangan tidak menjawab. Coba lagi sebentar lagi.",
+"Daftar hanya punya nama kereta ini.",
+"Kereta ini tidak ada di daftar kereta India yang tersimpan.",
+"Nomor kereta terdiri dari 5 angka. Nomor penerbangan diawali huruf maskapainya, seperti AI 302.",
+"Kereta tidak ditemukan. Daftar hanya berisi stasiun pertama dan terakhir kereta India, dan penerbangan dicari dengan nomornya.",
+"Ketik perjalanan",
+"Penerbangan atau kereta",
+"Rencana perjalanan",
+"Google Timeline atau GPX",
+"File Anda tetap di perangkat ini."
 ]</script>
 <script type="application/json" id="words-tr">[
 "Gittiğiniz yerleri yeniden yaşayın.",
@@ -32034,7 +32986,7 @@ Jhalawar City	Jhalawar, India
 "bu cihazda, bu tarayıcıda saklanır. Yazdığınız geziler oluşturur oluşturmaz, gezi dosyaları ise yalnızca “Geziyi kaydet”e bastığınızda saklanır. Her birini Gezilerim'den silebilirsiniz. Kendi şarkınız yalnızca bu cihazda kullanılır ve saklanmaz.",
 "Bazı şeyler başka hizmetlerden gelir. Her web sitesi gibi onlar da internet adresinizi (IP) ve şunları görebilir:",
 "Haritalar",
-"(OpenStreetMap) ve",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) ve",
 "yükseklikler",
 "(Amazon'daki açık arazi verileri): hangi harita karelerinin yüklendiği, yani kabaca gezdiğiniz bölgeler.",
 "Yazılan geziler",
@@ -32484,7 +33436,30 @@ Jhalawar City	Jhalawar, India
 "Listede bu trenin yalnızca adı var. Şehirleri ve saatleri kendin yaz.",
 "Tarifeler değişir, bu yüzden biletinle karşılaştır.",
 "Saatler listede yok. Biletine bakarak yaz.",
-"Trenler: Trains at a Glance 2026, Indian Railways"
+"Trenler: Trains at a Glance 2026, Indian Railways",
+"Uçuş veya tren sorgula",
+"Numarasını yaz, rotayı gör",
+"Uçuş veya tren numarası, tren adı ya da iki şehir",
+"Sorgula",
+"Bir gezide kullan",
+"Diğer trenler",
+"Saatleri ve canlı durumu gör",
+"Uçuş numarası ücretsiz bir uçuş listesine (adsbdb) gider.",
+"Trenler bu sayfanın içinde aranır.",
+"Canlı durum başka bir web sitesi açar.",
+"AI 302 gibi bir uçuş numarası yaz. Hindistan treni için numarasını, adını veya Delhi to Mumbai gibi iki şehir yaz.",
+"$1 tren bulundu. Birini seç.",
+"Bu uçuş için rota bulunamadı. Numarayı kontrol et.",
+"Uçuş listesi yanıt vermedi. Biraz sonra tekrar dene.",
+"Listede bu trenin yalnızca adı var.",
+"Bu tren kayıtlı Hindistan trenleri listesinde yok.",
+"Tren numarası 5 hanelidir. Uçuş numarası, AI 302 gibi havayolunun harfleriyle başlar.",
+"Tren bulunamadı. Listede Hindistan trenlerinin yalnızca ilk ve son istasyonları var; uçuşlar numarasıyla bulunur.",
+"Gezi yaz",
+"Uçuş veya tren",
+"Gezi planı",
+"Google Timeline veya GPX",
+"Dosyalarınız bu cihazda kalır."
 ]</script>
 <script type="application/json" id="words-vi">[
 "Nhìn lại những nơi bạn đã đi qua.",
@@ -32670,7 +33645,7 @@ Jhalawar City	Jhalawar, India
 "được giữ trong trình duyệt này, trên thiết bị này. Chuyến đi bạn nhập được giữ ngay khi tạo, còn tệp chuyến đi chỉ được giữ khi bạn nhấn “Lưu chuyến đi”. Bạn có thể xóa từng chuyến trong Chuyến đi của tôi. Bài hát của bạn chỉ dùng trên thiết bị này và không được giữ lại.",
 "Một số thứ đến từ dịch vụ khác. Như mọi trang web, họ có thể thấy địa chỉ mạng (IP) của bạn, và:",
 "Bản đồ",
-"(OpenStreetMap) và",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) và",
 "độ cao",
 "(dữ liệu địa hình mở trên Amazon): những ô bản đồ nào được tải, tức là gần đúng những vùng bạn đã đi.",
 "Chuyến đi đã nhập",
@@ -33120,7 +34095,30 @@ Jhalawar City	Jhalawar, India
 "Danh sách chỉ có tên của chuyến tàu này. Hãy tự nhập thành phố và giờ.",
 "Lịch tàu có thể thay đổi, hãy đối chiếu với vé của bạn.",
 "Giờ tàu không có trong danh sách. Hãy nhập theo vé của bạn.",
-"Tàu: Trains at a Glance 2026, Indian Railways"
+"Tàu: Trains at a Glance 2026, Indian Railways",
+"Tra chuyến bay hoặc tàu",
+"Nhập số hiệu để xem tuyến đường",
+"Số hiệu chuyến bay hoặc tàu, tên tàu, hoặc hai thành phố",
+"Tra cứu",
+"Dùng trong chuyến đi",
+"Tàu khác",
+"Xem giờ và trạng thái trực tiếp",
+"Số hiệu chuyến bay được gửi đến một danh sách chuyến bay miễn phí (adsbdb).",
+"Tàu được tìm ngay trong trang này.",
+"Trạng thái trực tiếp mở một trang web khác.",
+"Nhập số hiệu chuyến bay, như AI 302. Với tàu Ấn Độ, nhập số hiệu, tên tàu hoặc hai thành phố, như Delhi to Mumbai.",
+"Tìm thấy $1 tàu. Hãy chọn một.",
+"Không tìm thấy tuyến của chuyến bay này. Hãy kiểm tra số hiệu.",
+"Danh sách chuyến bay không trả lời. Hãy thử lại sau giây lát.",
+"Danh sách chỉ có tên của tàu này.",
+"Tàu này không có trong danh sách tàu Ấn Độ đã lưu.",
+"Số hiệu tàu có 5 chữ số. Số hiệu chuyến bay bắt đầu bằng chữ cái của hãng bay, như AI 302.",
+"Không tìm thấy tàu nào. Danh sách chỉ có ga đầu và ga cuối của tàu Ấn Độ, còn chuyến bay được tìm theo số hiệu.",
+"Nhập chuyến đi",
+"Chuyến bay hoặc tàu",
+"Lịch trình",
+"Google Timeline hoặc GPX",
+"Tệp của bạn vẫn ở trên thiết bị này."
 ]</script>
 <script type="application/json" id="words-th">[
 "ย้อนดูทุกที่ที่คุณเคยไป",
@@ -33306,7 +34304,7 @@ Jhalawar City	Jhalawar, India
 "เก็บอยู่ในเบราว์เซอร์นี้บนอุปกรณ์นี้ ทริปที่พิมพ์จะเก็บทันทีที่สร้าง ส่วนไฟล์การเดินทางจะเก็บเมื่อคุณกด “บันทึกทริป” เท่านั้น คุณลบแต่ละทริปได้ในทริปของฉัน เพลงของคุณใช้ในอุปกรณ์นี้เท่านั้นและไม่ถูกเก็บไว้",
 "บางอย่างมาจากบริการอื่น เช่นเดียวกับเว็บไซต์ทั่วไป บริการเหล่านั้นเห็นที่อยู่อินเทอร์เน็ต (IP) ของคุณ และ:",
 "แผนที่",
-"(OpenStreetMap) และ",
+"(OpenStreetMap, OpenFreeMap, jsDelivr) และ",
 "ความสูง",
 "(ข้อมูลภูมิประเทศแบบเปิดบน Amazon): ช่องแผนที่ใดถูกโหลด หรือก็คือบริเวณที่คุณเดินทางโดยประมาณ",
 "ทริปที่พิมพ์",
@@ -33756,7 +34754,30 @@ Jhalawar City	Jhalawar, India
 "ในรายการมีเพียงชื่อของรถไฟขบวนนี้ โปรดพิมพ์เมืองและเวลาเอง",
 "ตารางเวลาเปลี่ยนได้ โปรดตรวจสอบกับตั๋วของคุณ",
 "ไม่มีเวลาในรายการ โปรดพิมพ์ตามตั๋วของคุณ",
-"รถไฟ: Trains at a Glance 2026, Indian Railways"
+"รถไฟ: Trains at a Glance 2026, Indian Railways",
+"ค้นหาเที่ยวบินหรือรถไฟ",
+"พิมพ์หมายเลขเพื่อดูเส้นทาง",
+"หมายเลขเที่ยวบินหรือรถไฟ ชื่อรถไฟ หรือสองเมือง",
+"ค้นหา",
+"ใช้ในทริป",
+"รถไฟขบวนอื่น",
+"ดูเวลาและสถานะสด",
+"หมายเลขเที่ยวบินจะถูกส่งไปยังรายการเที่ยวบินฟรี (adsbdb)",
+"รถไฟค้นหาภายในหน้านี้",
+"สถานะสดจะเปิดเว็บไซต์อื่น",
+"พิมพ์หมายเลขเที่ยวบิน เช่น AI 302 สำหรับรถไฟอินเดีย ให้พิมพ์หมายเลข ชื่อ หรือสองเมือง เช่น Delhi to Mumbai",
+"พบรถไฟ $1 ขบวน เลือกหนึ่งขบวน",
+"ไม่พบเส้นทางของเที่ยวบินนี้ ตรวจสอบหมายเลขอีกครั้ง",
+"รายการเที่ยวบินไม่ตอบกลับ ลองใหม่อีกครั้งในอีกสักครู่",
+"รายการมีเพียงชื่อของรถไฟขบวนนี้",
+"รถไฟขบวนนี้ไม่อยู่ในรายการรถไฟอินเดียที่บันทึกไว้",
+"หมายเลขรถไฟมี 5 หลัก หมายเลขเที่ยวบินขึ้นต้นด้วยตัวอักษรของสายการบิน เช่น AI 302",
+"ไม่พบรถไฟ รายการมีเพียงสถานีแรกและสถานีสุดท้ายของรถไฟอินเดีย ส่วนเที่ยวบินค้นหาด้วยหมายเลข",
+"พิมพ์ทริป",
+"เที่ยวบินหรือรถไฟ",
+"แผนการเดินทาง",
+"Google Timeline หรือ GPX",
+"ไฟล์ของคุณอยู่ในอุปกรณ์นี้"
 ]</script>
 <!-- words end -->
 </body>

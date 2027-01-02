@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIT and TCX to video: Garmin and Strava rides on a map | RoveLog</title>
+  <meta name="description" content="Turn a FIT or TCX file from Garmin Connect or Strava into a map video of your ride, run or hike. Free, in your browser, nothing uploaded." />
+  <link rel="canonical" href="https://rovelog.in/fit-tcx-to-video.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="RoveLog" />
+  <meta property="og:title" content="FIT and TCX to video: Garmin and Strava rides on a map" />
+  <meta property="og:description" content="A map video of your ride, run or hike, from your watch or bike computer." />
+  <meta property="og:url" content="https://rovelog.in/fit-tcx-to-video.html" />
+  <meta property="og:image" content="https://rovelog.in/og-map.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1729'/%3E%3Cg transform='translate(-43 -28) scale(.42)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304' stroke='%23fff' stroke-width='18'/%3E%3Cg fill='%230d1729' stroke='%2338bdf8' stroke-width='14'%3E%3Ccircle cx='198' cy='304' r='15'/%3E%3Ccircle cx='310' cy='304' r='15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'" />
+  <style>
+    :root { color-scheme: dark; --bg: #070d18; --card: #0d1729; --edge: rgba(56, 189, 248, 0.2); --text: #fff; --soft: #b6cbe6; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 "Google Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 26px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 13px; color: var(--text); font-size: 24px; line-height: 1.2; font-weight: 700; text-decoration: none; }
+    .brand svg { flex: none; width: 0.553em; height: 0.712em; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.6)); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    h1, h2, h3 { color: var(--text); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    h1 { margin: 34px 0 14px; font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.02em; }
+    h2 { margin: 44px 0 10px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    a { color: var(--accent); }
+    strong { color: var(--text); font-weight: 600; }
+    ol, ul { padding-left: 22px; } li { margin: 7px 0; }
+    .card { margin: 16px 0; padding: 20px 22px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; }
+    .btn { display: inline-block; margin: 10px 0; padding: 14px 28px; border-radius: 14px; background: linear-gradient(135deg, #38c0fb, #1b9ee1); color: #06152a; font-weight: 600; text-decoration: none; }
+    figure { margin: 26px 0; text-align: center; }
+    figure img { width: 270px; max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--edge); }
+    figcaption { margin-top: 8px; font-size: 14px; }
+    footer { margin-top: 50px; padding-block: 22px 40px; border-top: 1px solid var(--edge); font-size: 14px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .guides { margin-top: 50px; } .guides ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .guides li { margin: 0; } .guides a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); text-decoration: none; }
+    figure.wide img { width: 560px; }
+    table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); } th { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./"><svg viewBox="31 24 66 85" aria-hidden="true"><g transform="translate(-43 -28) scale(0.42)"><path stroke="#fff" stroke-width="24" d="M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304" /><g fill="#070d18" stroke="#38bdf8" stroke-width="12"><circle cx="198" cy="304" r="14" /><circle cx="310" cy="304" r="14" /></g></g></svg>RoveLog</a></header>
+  <main>
+    <h1>Turn a FIT or TCX file into a video</h1>
+    <p>Sports watches and bike computers save each activity as a FIT file, or sometimes TCX. RoveLog opens both directly, with no converter in between, and draws your ride, run or hike on the map as a video.</p>
+    <p><a class="btn" href="./">Open RoveLog</a></p>
+    <figure><img src="guide-fit.jpg" width="540" height="960" loading="lazy" alt="A bicycle ride from Pune towards Mahabaleshwar drawn on a dark map, with the distance so far" /><figcaption>Pune to Mahabaleshwar, made from a FIT file.</figcaption></figure>
+
+    <h2>1. Get the file</h2>
+    <div class="card"><h3>Garmin Connect</h3>
+      <ol>
+        <li>Open <strong>Garmin Connect</strong> in a web browser, then open the activity.</li>
+        <li>Click the <strong>gear icon</strong> at the top right.</li>
+        <li>Choose to export the original file, or TCX or GPX.</li>
+      </ol>
+      <p>If it arrives as a ZIP file, leave it as it is. RoveLog opens it.</p>
+    </div>
+    <div class="card"><h3>Strava</h3>
+      <ol>
+        <li>Open your activity on the <strong>Strava website</strong>.</li>
+        <li>Open the <strong>More</strong> menu (three dots).</li>
+        <li>Choose to export the original file, which is often FIT, or <strong>Export GPX</strong>.</li>
+      </ol>
+      <p>See also <a href="https://support.strava.com/hc/en-us/articles/216918437-Exporting-your-Data-and-Bulk-Export" rel="noopener">Strava's own steps</a>. Menu names can change.</p>
+    </div>
+
+    <h2>2. Make the video</h2>
+    <ol>
+      <li>Open <a href="./">RoveLog</a>, tap <strong>Begin</strong>, then <strong>Google Timeline or GPX</strong>, and pick the file.</li>
+      <li>For a tour of several days, pick all its files together. They become one trip.</li>
+      <li>Choose the shape and style, then tap <strong>Save video</strong>.</li>
+    </ol>
+    <p>For a whole year of rides, tap <strong>Recap</strong> to see your distance, climb and places in one video.</p>
+
+    <h2>FIT, TCX or GPX: which one?</h2>
+    <table>
+      <tr><th>File</th><th>Good to know</th></tr>
+      <tr><td>FIT</td><td>The original recording. Best choice when you can get it.</td></tr>
+      <tr><td>TCX</td><td>Has times, positions and heights. It names only running, biking or “other”.</td></tr>
+      <tr><td>GPX</td><td>Works nearly everywhere. See <a href="gpx-to-video.html">GPX to video</a>.</td></tr>
+    </table>
+    <p>RoveLog uses the route, time, height and kind of sport. It does not show heart rate, power or cadence.</p>
+
+    <h2>Common questions</h2>
+    <h3>“This FIT file has no GPS positions in it”</h3>
+    <p>The activity was recorded without GPS, such as on an indoor trainer or a treadmill, so there is no route to draw.</p>
+    <h3>Will the video show where I live?</h3>
+    <p>It can, if you start recording at home. Tick <strong>Hide my home in the video</strong> first, and read <a href="hide-home-location-gpx-pdf.html">what it hides</a>.</p>
+    <p><a class="btn" href="./">Make your video</a></p>
+
+    <nav class="guides" aria-labelledby="more"><h2 id="more">More guides</h2><ul><li><a href="google-timeline-to-video.html">Google Timeline to video</a></li><li><a href="gpx-to-video.html">GPX to video</a></li><li><a href="kml-kmz-to-video.html">KML and KMZ to video</a></li><li><a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a></li><li><a href="hide-home-location-gpx-pdf.html">Hide your home in a GPX file, PDF or video</a></li></ul></nav>
+  </main>
+  <footer>RoveLog · <a href="https://github.com/SuryaDagar/rovelog" rel="noopener">See the code on GitHub</a> · Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a><br />Garmin and Strava are trademarks of their owners. RoveLog is not connected with them.</footer>
+</body>
+</html>
