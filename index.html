@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RoveLog: Visualize your journey</title>
-  <meta name="description" content="Turn your travel history into a shareable recap video, route PDF and Google Maps links. Your files never leave your device." />
+  <title>RoveLog: Visualize your journey | Google Timeline &amp; GPX to video</title>
+  <meta name="description" content="Turn Google Timeline, GPX files or a typed trip into a travel map video, a recap of your year or a route PDF. Free, no account. Your files stay with you." />
   <link rel="canonical" href="https://rovelog.in/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="RoveLog" />
   <meta property="og:title" content="RoveLog: your trips as a travel video" />
-  <meta property="og:description" content="Turn your travel history into a shareable recap video, route PDF and Google Maps links. Your files never leave your device." />
+  <meta property="og:description" content="Turn Google Timeline, GPX files or a typed trip into a travel map video, a recap of your year or a route PDF. Free, no account. Your files stay with you." />
   <meta property="og:url" content="https://rovelog.in/" />
   <meta property="og:image" content="https://rovelog.in/og-map.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -17,7 +17,8 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
   <meta name="twitter:card" content="summary_large_image" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RoveLog", "url": "https://rovelog.in/", "description": "Turn your travel history into a shareable recap video, route PDF and Google Maps links. Your files never leave your device.", "image": "https://rovelog.in/og-map.jpg", "applicationCategory": "TravelApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "Requires JavaScript and an up-to-date browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["Travel videos from Google Timeline, GPX, KML, KMZ, FIT, TCX and other route files", "Videos from a typed trip or an itinerary", "Recap video of any trip", "Route PDF with Google Maps links", "GPX trail files", "Hide your home in the video"], "author": {"@type": "Person", "name": "Surya Dagar"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RoveLog", "alternateName": "rovelog.in", "url": "https://rovelog.in/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "RoveLog", "url": "https://rovelog.in/", "description": "Turn Google Timeline, GPX files or a typed trip into a travel map video, a recap of your year or a route PDF. Free, no account. Your files stay with you.", "image": "https://rovelog.in/og-map.jpg", "applicationCategory": "TravelApplication", "operatingSystem": "Android, iOS, Windows, macOS, Linux", "browserRequirements": "Requires JavaScript and an up-to-date browser", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}, "featureList": ["Travel videos from Google Timeline, GPX, KML, KMZ, FIT, TCX and other route files", "Videos from a typed trip or an itinerary", "Recap video of any trip", "Route PDF with Google Maps links", "GPX trail files", "Hide your home in the video"], "author": {"@type": "Person", "name": "Surya Dagar"}}</script>
   <script>
     /* Theme and video shape first, so the page never flashes or jumps. Dark, with 9:16 on phones and 16:9
        elsewhere, until the visitor picks something else. Choices from before these defaults are dropped once. */
@@ -2107,10 +2108,13 @@
       <div style="margin-top:6px;"><button id="btnPrivacy" type="button" class="btn btn-sm">What leaves your device</button> <button type="button" class="btn btn-sm" data-install hidden>Add to Home Screen</button></div>
       <div class="footer-links">
         <a href="google-timeline-to-video.html">Google Timeline to video: the guide</a>
+        <a href="travel-recap-video-google-maps-timeline.html">Travel recap of your year</a>
+        <a href="travel-map-animation.html">Travel map animation from place names</a>
         <a href="gpx-to-video.html">GPX to video</a>
         <a href="kml-kmz-to-video.html">KML and KMZ to video</a>
         <a href="fit-tcx-to-video.html">FIT and TCX to video</a>
         <a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a>
+        <a href="train-flight-route-map.html">Train and flight routes on a map</a>
         <a href="hide-home-location-gpx-pdf.html">Hide your home before sharing</a>
         <a href="https://github.com/SuryaDagar/rovelog/issues/new?title=Problem%3A%20&amp;body=What%20happened%3F%0A%0A%0AWhat%20did%20you%20expect%3F%0A%0A%0AWhich%20phone%20or%20computer%2C%20and%20which%20browser%3F%0A%0A%0A%28This%20page%20is%20public.%20Please%20do%20not%20attach%20your%20Timeline%20file%2C%20or%20pictures%20that%20show%20your%20home.%29" target="_blank" rel="noopener">Report issue</a>
         <a href="https://github.com/SuryaDagar/rovelog" target="_blank" rel="noopener">See the code on GitHub</a>
@@ -11436,7 +11440,7 @@
       langDates = {};
       trKept.clear();
       textWidthCache.clear();
-      document.title = `RoveLog: ${tr('Visualize your journey')}`;
+      document.title = `RoveLog: ${tr('Visualize your journey')}${id === 'en' ? ' | Google Timeline & GPX to video' : ''}`; // the same words as in <title>, for search engines
       document.documentElement.lang = id === 'zh' ? 'zh-Hans' : id;
       document.body.dir = rightToLeft() ? 'rtl' : 'ltr'; // on the body only, so that pictures drawn off the page keep their direction
       document.body.classList.toggle('joined-letters', /^(hi|bn|mr|te|ta|gu|ur|kn|or|ml|pa|ar|th)$/.test(id));

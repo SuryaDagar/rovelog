@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make a 2026 travel recap video from Google Maps Timeline | RoveLog</title>
+  <meta name="description" content="Turn your Google Maps Timeline into a 2026 travel recap video: distance, cities, countries and your longest trip. Free, no account, no upload." />
+  <link rel="canonical" href="https://rovelog.in/travel-recap-video-google-maps-timeline.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="RoveLog" />
+  <meta property="og:title" content="Make a 2026 travel recap video from Google Maps Timeline" />
+  <meta property="og:description" content="Your year in travel as a short video, made from your own Timeline." />
+  <meta property="og:url" content="https://rovelog.in/travel-recap-video-google-maps-timeline.html" />
+  <meta property="og:image" content="https://rovelog.in/og-map.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1729'/%3E%3Cg transform='translate(-43 -28) scale(.42)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304' stroke='%23fff' stroke-width='18'/%3E%3Cg fill='%230d1729' stroke='%2338bdf8' stroke-width='14'%3E%3Ccircle cx='198' cy='304' r='15'/%3E%3Ccircle cx='310' cy='304' r='15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'" />
+  <style>
+    :root { color-scheme: dark; --bg: #070d18; --card: #0d1729; --edge: rgba(56, 189, 248, 0.2); --text: #fff; --soft: #b6cbe6; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 "Google Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 26px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 13px; color: var(--text); font-size: 24px; line-height: 1.2; font-weight: 700; text-decoration: none; }
+    .brand svg { flex: none; width: 0.553em; height: 0.712em; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.6)); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    h1, h2, h3 { color: var(--text); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    h1 { margin: 34px 0 14px; font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.02em; }
+    h2 { margin: 44px 0 10px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    a { color: var(--accent); }
+    strong { color: var(--text); font-weight: 600; }
+    ol, ul { padding-left: 22px; } li { margin: 7px 0; }
+    .card { margin: 16px 0; padding: 20px 22px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; }
+    .btn { display: inline-block; margin: 10px 0; padding: 14px 28px; border-radius: 14px; background: linear-gradient(135deg, #38c0fb, #1b9ee1); color: #06152a; font-weight: 600; text-decoration: none; }
+    figure { margin: 26px 0; text-align: center; }
+    figure img { width: 270px; max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--edge); }
+    figcaption { margin-top: 8px; font-size: 14px; }
+    footer { margin-top: 50px; padding-block: 22px 40px; border-top: 1px solid var(--edge); font-size: 14px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .guides { margin-top: 50px; } .guides ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .guides li { margin: 0; } .guides a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); text-decoration: none; }
+    a:not(.brand, .btn):hover { color: #4adea0; } .btn, .guides a { transition: box-shadow 0.2s, border-color 0.2s; } @media (hover: hover) { .btn:hover, .guides a:hover { border-color: rgba(74, 222, 160, 0.72); box-shadow: 0 0 0 1px rgba(74, 222, 160, 0.72), 0 0 12px rgba(74, 222, 160, 0.24), 0 0 34px rgba(74, 222, 160, 0.24); } }
+    figure.wide img { width: 560px; }
+    table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); } th { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./"><svg viewBox="31 24 66 85" aria-hidden="true"><g transform="translate(-43 -28) scale(0.42)"><path stroke="#fff" stroke-width="24" d="M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304" /><g fill="#070d18" stroke="#38bdf8" stroke-width="12"><circle cx="198" cy="304" r="14" /><circle cx="310" cy="304" r="14" /></g></g></svg>RoveLog</a></header>
+  <main>
+    <h1>Make a 2026 travel recap video from Google Maps Timeline</h1>
+    <p>Google Maps Timeline knows where you went this year. RoveLog turns it into a short video: how far you travelled, your cities and countries, your longest trip and your busiest month. It is free, and your location history stays on your device.</p>
+    <p><a class="btn" href="./">Open RoveLog</a></p>
+    <figure class="wide"><img src="guide-recap.jpg" width="1020" height="586" loading="lazy" alt="Three screens of a year recap: Your travels in 2026, 14,763 kilometres travelled, and a closing screen with trips, cities, countries and the longest trip" /><figcaption>Three moments from a recap. The trips are made up.</figcaption></figure>
+
+    <h2>Make your recap</h2>
+    <ol>
+      <li><strong>Export your Timeline</strong> on your phone. <a href="google-timeline-to-video.html">See the steps for Android and iPhone.</a></li>
+      <li>Open <a href="./">RoveLog</a>, tap <strong>Begin</strong>, then <strong>Google Timeline or GPX</strong>, and pick the file.</li>
+      <li>Tap <strong>Recap</strong> at the top.</li>
+      <li>In <strong>Recap of</strong>, choose <strong>All of 2026</strong>, or any other year in your file.</li>
+      <li>Choose <strong>Tall 9:16</strong> for Instagram and WhatsApp, or <strong>Wide 16:9</strong> for YouTube.</li>
+      <li>Tap <strong>Save video</strong> or <strong>Share video</strong>.</li>
+    </ol>
+
+    <h2>What the video shows</h2>
+    <ul>
+      <li>The distance you travelled, and how that compares with a trip around the Earth.</li>
+      <li>All your trips on one map.</li>
+      <li>Your cities and countries.</li>
+      <li>Your longest trip, and the place where you stayed longest.</li>
+      <li>How you got around: car, train, flight, bike or on foot.</li>
+      <li>Your busiest month.</li>
+    </ul>
+    <p>You can add your own title, photos and music, and make it from 15 to 90 seconds long.</p>
+
+    <h2>Only one trip, not the whole year?</h2>
+    <p>The same list has your trips, such as “Kochi and Munnar”. RoveLog finds them by looking for the days you were away from home. Pick one for a recap of that trip alone.</p>
+
+    <h2>Before you post it</h2>
+    <p>Tick <strong>Hide my home in the video</strong>. City names still show, so your home city can be in the recap. <a href="hide-home-location-gpx-pdf.html">See what it hides, and what it does not.</a></p>
+
+    <h2>Common questions</h2>
+    <h3>My Timeline is empty. Can I still make a recap?</h3>
+    <p>Yes. Tap <strong>Type a trip</strong> and type the places you visited, in order, up to 25. You can also use GPX files from a hiking app or a sports watch. <a href="travel-map-animation.html">See how typed trips work.</a></p>
+    <h3>Do I need to give my location history to an AI chat app?</h3>
+    <p>No. RoveLog reads the file in your browser, so you do not upload it anywhere. Maps and lettering load from other services, which can see roughly which areas you view.</p>
+    <h3>Are the numbers exact?</h3>
+    <p>They are as good as your Timeline. If your phone was off, or Google guessed a place or a way of travelling, the recap has the same mistake.</p>
+    <p><a class="btn" href="./">Make your video</a></p>
+
+    <nav class="guides" aria-labelledby="more"><h2 id="more">More guides</h2><ul><li><a href="google-timeline-to-video.html">Google Timeline to video</a></li><li><a href="travel-map-animation.html">Travel map animation from place names</a></li><li><a href="gpx-to-video.html">GPX to video</a></li><li><a href="kml-kmz-to-video.html">KML and KMZ to video</a></li><li><a href="fit-tcx-to-video.html">FIT and TCX to video</a></li><li><a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a></li><li><a href="train-flight-route-map.html">Train and flight routes on a map</a></li><li><a href="hide-home-location-gpx-pdf.html">Hide your home in a GPX file, PDF or video</a></li></ul></nav>
+  </main>
+  <footer>RoveLog · <a href="https://github.com/SuryaDagar/rovelog" rel="noopener">See the code on GitHub</a> · Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a><br />Google Timeline and Google Maps are products of Google. RoveLog is not connected with Google.</footer>
+</body>
+</html>

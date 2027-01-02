@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel map animation from place names, free online | RoveLog</title>
+  <meta name="description" content="Type the cities on your trip and get a travel map animation with the route drawn between them. Free, in your browser, no account and no app." />
+  <link rel="canonical" href="https://rovelog.in/travel-map-animation.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="RoveLog" />
+  <meta property="og:title" content="Travel map animation from place names, free online" />
+  <meta property="og:description" content="Type your stops, and watch the route draw itself on the map." />
+  <meta property="og:url" content="https://rovelog.in/travel-map-animation.html" />
+  <meta property="og:image" content="https://rovelog.in/og-map.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A travel route drawn on a map by RoveLog, with the distance and the cities" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1729'/%3E%3Cg transform='translate(-43 -28) scale(.42)' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304' stroke='%23fff' stroke-width='18'/%3E%3Cg fill='%230d1729' stroke='%2338bdf8' stroke-width='14'%3E%3Ccircle cx='198' cy='304' r='15'/%3E%3Ccircle cx='310' cy='304' r='15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" media="print" onload="this.media='all'" />
+  <style>
+    :root { color-scheme: dark; --bg: #070d18; --card: #0d1729; --edge: rgba(56, 189, 248, 0.2); --text: #fff; --soft: #b6cbe6; --accent: #38bdf8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.65 "Google Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    main, header, footer { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+    header { padding-top: 26px; }
+    .brand { display: inline-flex; align-items: baseline; gap: 13px; color: var(--text); font-size: 24px; line-height: 1.2; font-weight: 700; text-decoration: none; }
+    .brand svg { flex: none; width: 0.553em; height: 0.712em; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 7px rgba(56, 189, 248, 0.6)); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    h1, h2, h3 { color: var(--text); line-height: 1.2; font-weight: 600; text-wrap: balance; }
+    h1 { margin: 34px 0 14px; font-size: clamp(30px, 7vw, 44px); letter-spacing: -0.02em; }
+    h2 { margin: 44px 0 10px; font-size: 25px; }
+    h3 { margin: 0 0 8px; font-size: 18px; }
+    a { color: var(--accent); }
+    strong { color: var(--text); font-weight: 600; }
+    ol, ul { padding-left: 22px; } li { margin: 7px 0; }
+    .card { margin: 16px 0; padding: 20px 22px 10px; background: var(--card); border: 1px solid var(--edge); border-radius: 14px; }
+    .btn { display: inline-block; margin: 10px 0; padding: 14px 28px; border-radius: 14px; background: linear-gradient(135deg, #38c0fb, #1b9ee1); color: #06152a; font-weight: 600; text-decoration: none; }
+    figure { margin: 26px 0; text-align: center; }
+    figure img { width: 270px; max-width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--edge); }
+    figcaption { margin-top: 8px; font-size: 14px; }
+    footer { margin-top: 50px; padding-block: 22px 40px; border-top: 1px solid var(--edge); font-size: 14px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+    .guides { margin-top: 50px; } .guides ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; } .guides li { margin: 0; } .guides a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--edge); border-radius: 12px; background: var(--card); text-decoration: none; }
+    a:not(.brand, .btn):hover { color: #4adea0; } .btn, .guides a { transition: box-shadow 0.2s, border-color 0.2s; } @media (hover: hover) { .btn:hover, .guides a:hover { border-color: rgba(74, 222, 160, 0.72); box-shadow: 0 0 0 1px rgba(74, 222, 160, 0.72), 0 0 12px rgba(74, 222, 160, 0.24), 0 0 34px rgba(74, 222, 160, 0.24); } }
+    figure.wide img { width: 560px; }
+    table { width: 100%; border-collapse: collapse; } th, td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--edge); } th { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header><a class="brand" href="./"><svg viewBox="31 24 66 85" aria-hidden="true"><g transform="translate(-43 -28) scale(0.42)"><path stroke="#fff" stroke-width="24" d="M198 304V152Q198 134 216 134H272A49 49 0 0 1 272 232H258Q244 232 254 242L310 304" /><g fill="#070d18" stroke="#38bdf8" stroke-width="12"><circle cx="198" cy="304" r="14" /><circle cx="310" cy="304" r="14" /></g></g></svg>RoveLog</a></header>
+  <main>
+    <h1>Make a travel map animation from place names</h1>
+    <p>No recording of your trip? You do not need one. Type the places in order, and RoveLog draws the route between them on the map and saves it as a video.</p>
+    <p><a class="btn" href="./">Open RoveLog</a></p>
+    <figure><img src="guide-typed-trip.jpg" width="540" height="960" loading="lazy" alt="A drive through Rajasthan from Jaipur to Jaisalmer and Udaipur drawn on a dark map, with the distance so far" /><figcaption>Jaipur, Pushkar, Jodhpur, Jaisalmer and Udaipur: five typed names.</figcaption></figure>
+
+    <h2>Make the animation</h2>
+    <ol>
+      <li>Open <a href="./">RoveLog</a>, tap <strong>Begin</strong>, then <strong>Type a trip</strong>.</li>
+      <li>Type a place in each row, up to 25.</li>
+      <li>Choose how you travel: car, motorcycle, bus, train, airplane, bicycle, walking or boat. Each part of the trip can have its own.</li>
+      <li>Set the start date and the nights at each stop.</li>
+      <li>Tap <strong>Make my video</strong>, pick a style, then tap <strong>Save video</strong>.</li>
+    </ol>
+
+    <h2>Roads, flights and trains</h2>
+    <table>
+      <tr><th>How you travel</th><th>What is drawn</th></tr>
+      <tr><td>Car, motorcycle, bus</td><td>The route along real roads, when the road service answers.</td></tr>
+      <tr><td>Airplane</td><td>A line from city to city. Type the flight number and RoveLog finds the cities.</td></tr>
+      <tr><td>Train</td><td>A line between the places. Type an Indian train number to fill in its name, cities and times.</td></tr>
+    </table>
+    <p>See also <a href="train-flight-route-map.html">train and flight routes on a map</a>.</p>
+
+    <h2>A place that is hard to find</h2>
+    <p>Paste its coordinates, such as <strong>32.2432, 77.1892</strong>, or a link from Google Maps, OpenStreetMap or Apple Maps. This helps for a campsite, a viewpoint or a small village.</p>
+
+    <h2>Four styles</h2>
+    <p>Classic, Vintage map, Night neon and Minimal. Each one changes the map, the line and the lettering together. Tap <strong>Surprise me</strong> if you cannot decide.</p>
+
+    <h2>Common questions</h2>
+    <h3>Can I paste a whole itinerary?</h3>
+    <p>Yes. Tap <strong>Itinerary</strong> and paste the plan, or open a PDF or Word file. You can also <a href="itinerary-pdf-with-google-maps-links.html">make a PDF with Google Maps links</a> from it.</p>
+    <h3>I have a GPX file. Should I use that instead?</h3>
+    <p>Yes, if you want your exact path. See <a href="gpx-to-video.html">GPX to video</a>.</p>
+    <h3>Is there a RoveLog mark on the video?</h3>
+    <p>There is a small RoveLog name. You can add your own title and names as well.</p>
+    <h3>Where do my places go?</h3>
+    <p>Names that RoveLog does not know, and the coordinates of road trips, go to free OpenStreetMap search and routing services. The video is made on your device.</p>
+    <p><a class="btn" href="./">Make your video</a></p>
+
+    <nav class="guides" aria-labelledby="more"><h2 id="more">More guides</h2><ul><li><a href="google-timeline-to-video.html">Google Timeline to video</a></li><li><a href="travel-recap-video-google-maps-timeline.html">Travel recap of your year</a></li><li><a href="gpx-to-video.html">GPX to video</a></li><li><a href="kml-kmz-to-video.html">KML and KMZ to video</a></li><li><a href="fit-tcx-to-video.html">FIT and TCX to video</a></li><li><a href="itinerary-pdf-with-google-maps-links.html">Itinerary PDF with Google Maps links</a></li><li><a href="train-flight-route-map.html">Train and flight routes on a map</a></li><li><a href="hide-home-location-gpx-pdf.html">Hide your home in a GPX file, PDF or video</a></li></ul></nav>
+  </main>
+  <footer>RoveLog · <a href="https://github.com/SuryaDagar/rovelog" rel="noopener">See the code on GitHub</a> · Map data © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap contributors</a><br />Google Maps and Apple Maps are products of their owners. RoveLog is not connected with them.</footer>
+</body>
+</html>
