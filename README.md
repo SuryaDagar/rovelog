@@ -25,7 +25,7 @@ RoveLog is a lightweight web tool built to make travel easier and help you turn 
 * **Flexible Location Input:** Generate animated travel recaps from any location input—no platform lock-in required. Reads Google Timeline JSON, GPX, KML, KMZ, GeoJSON, TCX, FIT, NMEA, IGC, CSV and ZIP files.
 * **Itineraries and Typed Trips:** Upload a PDF, DOC or DOCX itinerary, or type the places, and see the trip on the map. Coordinates and links from Google Maps, OpenStreetMap, Apple Maps and other maps work too.
 * **Find a Trail:** Search for a hike or trek by name or place, such as Hampta Pass, and turn it into a video, a PDF or a trail file. Choose the days and the start date, walk it there and back, or start from the other end. Well-known treks are kept in the page, so they show as you type, even with a spelling slip or when the online search is busy. Trails come from OpenStreetMap volunteers and can be wrong or out of date, so check locally before you walk.
-* **Flights, Trains and Buses:** "Flight or train" on the first screen shows the route of a flight number, or of an Indian train by its number, name or two cities, and puts it in your trip. In a typed trip, add a flight number and RoveLog finds its airline and cities (check them with your ticket), or an Indian train number and it fills in the train's name, cities and times from the 2026 timetable. Other trains and buses can be typed in with their times. They show in the video and the PDF, and are read from pasted itineraries.
+* **Flights, Trains and Buses:** "Flight or train" on the first screen shows the route of a flight number, or of an Indian train by its number, name or two cities, and puts it in your trip. For a train it shows the days it runs, its classes, every stop in the timetable, and where it should be now by the timetable. "Live route" shows a flight on a live map, and a link opens NTES, the official Indian Railways site, for the live status of a train. In a typed trip, add a flight number and RoveLog finds its airline and cities (check them with your ticket), or an Indian train number and it fills in the train's name, cities and times from the 2026 timetable. Other trains and buses can be typed in with their times. They show in the video and the PDF, and are read from pasted itineraries.
 * **Recap:** One trip, a month or the whole year in one video: distance, cities, countries, the longest stretch and how you got around.
 * **Your Photos on the Route:** Photos appear in the video where they were taken, and can be added to the PDF.
 * **Share-Ready Video Exports:** Render smooth travel recap videos in **9:16** (vertical) or **16:9** (landscape) aspect ratios with live distance counters and trip summaries.
@@ -41,7 +41,7 @@ RoveLog is a lightweight web tool built to make travel easier and help you turn 
 * **Trail Files:** Save the path as **GPX** and open it in apps such as Organic Maps or OsmAnd.
 * **Elevation Gain:** See how much you climbed, estimated from terrain heights when your file has none.
 * **One-Click Navigation Links:** Automatically includes **shareable Google Maps navigation links** so friends, family, or fellow travelers can follow your exact route.
-* **Privacy-First:** Your travel files, photos and finished videos stay on your device and are never uploaded. Maps, terrain heights and fonts load from other services, which can see your IP address and roughly which areas you view. When you type a trip, place names and coordinates can go to OpenStreetMap search and routing services. When you look for a trail, your search goes to those search services and to the Overpass API. A flight number you type goes to adsbdb. Train numbers are looked up inside the page and sent nowhere.
+* **Privacy-First:** Your travel files, photos and finished videos stay on your device and are never uploaded. Maps, terrain heights and fonts load from other services, which can see your IP address and roughly which areas you view. When you type a trip, place names and coordinates can go to OpenStreetMap search and routing services. When you look for a trail, your search goes to those search services and to the Overpass API. A flight number you type goes to adsbdb. Train numbers are looked up inside the page. Only when you ask for a live route does adsb.lol, Flightradar24 or NTES open with your flight or train number.
 * **Hide My Home:** Leave out the area around your home before you share a video.
 * **Modern Glass UI:** Switch effortlessly between **Light Mode** and **Dark Mode** on clean OpenStreetMap visuals.
 
@@ -70,7 +70,8 @@ RoveLog is a lightweight web tool built to make travel easier and help you turn 
 * **OpenFreeMap** — The map in saved videos, and everywhere when OpenStreetMap does not answer (© OpenMapTiles, data from OpenStreetMap)
 * **MapLibre GL JS** — Draws the OpenFreeMap map in the browser; loaded from jsDelivr only when needed (BSD-3-Clause)
 * **adsbdb** — Finds the airline and cities of a flight number
-* **Trains at a Glance 2026** (Railway Board, Indian Railways) — Names, cities and times of Indian trains, read with the help of [railways-mcp](https://github.com/shubhamyadav8901/railways-mcp) (Apache License 2.0)
+* **adsb.lol** — Live map of a flight (open data, ODbL)
+* **Trains at a Glance 2026** (Railway Board, Indian Railways) — Names, days, classes, stops and times of Indian trains, read with the help of [railways-mcp](https://github.com/shubhamyadav8901/railways-mcp) (Apache License 2.0)
 * **Overpass API** — Finds the trails in OpenStreetMap
 
 ---
